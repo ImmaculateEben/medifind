@@ -1,10 +1,57 @@
-# MediFind: frontend (web)
+# MediFind
 
-MediFind helps patients in Makurdi find out which nearby pharmacy has a medicine
-in stock, see the price, and reserve it for pickup.
+**Find your medicine before you leave home.**
 
-This folder is the **web frontend only**. It is plain HTML, Tailwind CSS and JavaScript.
-There is no build step and nothing to install.
+In Makurdi, a patient with a prescription often walks from pharmacy to pharmacy asking
+"do you have this?", and many come back empty-handed. MediFind shows which nearby pharmacy
+has the medicine in stock and what it costs. The patient can then reserve it and collect it
+with a pickup code.
+
+Capstone project: TechCrush Cohort 9, Group 3.
+
+## Who it is for
+
+- **Patients** search for a medicine, compare pharmacies, and reserve it for pickup.
+- **Pharmacies** keep their stock and prices up to date and answer reservations.
+- **The MediFind team** checks every pharmacy's PCN licence and manages the medicine list.
+
+## What it does
+
+**For patients**
+- Search for a medicine by name. Results show the pharmacies that have it, with the price,
+  the distance, whether they are open now, and a map.
+- Reserve packs at one pharmacy. Once the pharmacy confirms, the patient gets a pickup code,
+  and the medicine is held for **3 hours**.
+- Prescription medicines need a photo of the prescription.
+- Medicine out of stock everywhere? Ask to be told when it is back.
+- See all reservations and their status in one place.
+
+**For pharmacies**
+- Register with a PCN licence. A MediFind admin checks it before patients can see the pharmacy.
+- Approve or decline reservations, check pickup codes, and mark medicines as collected.
+- Update prices and stock one by one, or upload the whole list as a CSV file.
+- Tell waiting patients when a medicine is back in stock.
+- See what patients nearby searched for and could not find.
+- Pause reservations when the pharmacy is too busy.
+
+**For the MediFind team (admin)**
+- Verify pharmacy licences: approve, ask for more information, or reject.
+- Manage the medicine catalogue, the one shared list every pharmacy uses.
+- Follow the numbers against the project goals, and deal with flagged pharmacies, reviews and patients.
+
+**One rule always applies:** MediFind never suggests a different medicine. It only shows
+where the medicine the patient asked for is available.
+
+## How it is built
+
+| Part | Built with |
+|---|---|
+| Web frontend (this repository) | HTML, Tailwind CSS and plain JavaScript; no build step, nothing to install |
+| Backend API | Node.js + Express (built by the backend team) |
+| Maps | Pictures of OpenStreetMap data, plus Google Maps for directions |
+
+**Status:** every frontend page is built and works with sample data saved in the browser.
+The next step is to connect the pages to the backend API.
 
 ## How to run it
 
@@ -158,15 +205,3 @@ The **Directions** button opens Google Maps with the pharmacy's real position (`
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 The credit label on every map must stay.
-
-## Adding your code (team)
-
-Each teammate works on their own branch, so nobody overwrites anyone else's work:
-
-1. Copy the project to your computer: `git clone https://github.com/ImmaculateEben/medifind.git`
-2. Make your own branch: `git checkout -b your-name`
-3. Add your files, then save them: `git add .` and `git commit -m "Add the stock page"`
-4. Send them to GitHub: `git push -u origin your-name`
-5. On GitHub, open a **Pull request** into `main`. The repo owner checks it and merges it.
-
-Before you start again the next day, get everyone's latest work with `git pull origin main`.
