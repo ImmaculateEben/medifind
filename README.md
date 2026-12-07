@@ -2,10 +2,10 @@
 
 **Find your medicine before you leave home.**
 
-In Makurdi, a patient with a prescription often walks from pharmacy to pharmacy asking
+All over Nigeria, a patient with a prescription often walks from pharmacy to pharmacy asking
 "do you have this?", and many come back empty-handed. MediFind shows which nearby pharmacy
 has the medicine in stock and what it costs. The patient can then reserve it and collect it
-with a pickup code.
+with a pickup code. It is for patients and pharmacies anywhere in Nigeria.
 
 Capstone project: TechCrush Cohort 9, Group 3.
 
@@ -198,7 +198,8 @@ The API must check names the same way, because the frontend will then trust what
 
 ## Maps
 
-The maps are pictures of real OpenStreetMap data for Makurdi, not a live map.
+The sample pharmacies are in Makurdi, so the maps are pictures of real OpenStreetMap data
+for Makurdi, not a live map. Once there are real pharmacies all over Nigeria, this becomes a live map.
 Pins are placed with percentages (`mapX`, `mapY` in `data.js`), so they stay
 in the right place when the picture shrinks on a phone.
 The **Directions** button opens Google Maps with the pharmacy's real position (`lat`, `lng`).
