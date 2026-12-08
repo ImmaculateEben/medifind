@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="Assets/Css/Style.css">
+  <link rel="stylesheet" href="Assets/Css/Patient.css">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.8 15.8L21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0z"/></symbol>
+    <symbol id="i-find" viewBox="0 0 24 24"><path d="M15.8 15.8L21 21M10.5 7.5v6M7.5 10.5h6M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v2M17 3v2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7l-10 10zM8.5 8.5l7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+
+  <header class="header header-app">
+    <div class="logo-container">
+      <img src="assets/images/medifind-logo.png" alt="MediFind logo">
+      <h2>MediFind</h2>
+    </div>
+
+    <ul class="nav">
+      <li><a href="patient-home.html" class="active"><svg class="icon"><use href="#i-home"/></svg>Home</a></li>
+      <li><a href="#"><svg class="icon"><use href="#i-find"/></svg>Find medicine</a></li>
+      <li><a href="#"><svg class="icon"><use href="#i-calendar"/></svg>My reservations</a></li>
+    </ul>
+
+    <div class="user-area">
+      <button class="notif" aria-label="Notifications">
+        <svg class="icon"><use href="#i-bell"/></svg>
+        <span class="notif-badge">2</span>
+      </button>
+      <div class="user">
+        <span class="avatar">MD</span>
+        <span class="user-name">Mama Doose</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE -->
+  <main class="patient">
+    <div class="patient-left">
+      <h1>Good morning,<br>Mama Doose</h1>
+      <p class="greet-sub">Find the medicines you need from verified pharmacies near you.</p>
+      <p class="location-line">
+        <svg class="icon"><use href="#i-pin"/></svg>
+        Searching near <strong>High Level, Makurdi</strong>
+        <a href="#">Change</a>
+      </p>
+
+      <div class="finder">
+        <h2>What medicine are you looking for?</h2>
+        <p class="finder-help">Search by medicine name, brand or local name. Spelling mistakes are fine.</p>
+
+        <div class="finder-input">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input type="text" value="amlodopine" aria-label="Medicine name">
+          <button class="clear" aria-label="Clear search"><svg class="icon"><use href="#i-x"/></svg></button>
+        </div>
+
+        <div class="suggestions">
+          <div class="suggest-hint">No exact match for “amlodopine”. Did you mean <strong>Amlodipine</strong>?</div>
+
+          <a href="#" class="suggest-item">
+            <svg class="icon"><use href="#i-pill"/></svg>
+            <div class="suggest-text">
+              <h3>Amlodipine 5mg · Tablet</h3>
+              <p>In stock at 6 pharmacies near you</p>
+            </div>
+            <span class="tag tag-rx">Rx needed</span>
+          </a>
+
+          <a href="#" class="suggest-item">
+            <svg class="icon"><use href="#i-pill"/></svg>
+            <div class="suggest-text">
+              <h3>Amlodipine 10mg · Tablet</h3>
+              <p>In stock at 4 pharmacies near you</p>
+            </div>
+            <span class="tag tag-rx">Rx needed</span>
+          </a>
+        </div>
+
+        <button class="finder-btn">Find medicine</button>
+      </div>
+
+      <div class="quick-filters">
+        <span>Quick filters:</span>
+        <button class="chip">Open now</button>
+        <button class="chip">Within 3 km</button>
+        <button class="chip">Open 24 hours</button>
+      </div>
+    </div>
+
+    <aside class="patient-right">
+      <section class="panel-section">
+        <h2 class="panel-title">Active reservation</h2>
+        <div class="reservation-card">
+          <div class="reservation-top">
+            <h3>Amlodipine 5mg</h3>
+            <span class="tag tag-ready">Ready for pickup</span>
+          </div>
+          <p class="reservation-meta">GreenCare Pharmacy · Code <strong>MF-4827</strong></p>
+          <p class="reservation-time"><svg class="icon"><use href="#i-clock"/></svg>Pick up by 2:30 PM today · 1 h 52 min left</p>
+          <a href="#" class="reservation-btn">View reservation</a>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="panel-head">
+          <h2 class="panel-title">Back-in-stock alerts</h2>
+          <a href="#" class="panel-link">Manage</a>
+        </div>
+
+        <div class="alert-card">
+          <span class="alert-icon alert-icon-on"><svg class="icon"><use href="#i-check"/></svg></span>
+          <div class="alert-text">
+            <h3>Augmentin 625mg is back</h3>
+            <p>Benny Pharmacy, North Bank · 2.1 km · ₦9,500</p>
+          </div>
+          <a href="#" class="alert-btn">Reserve now</a>
+        </div>
+
+        <div class="alert-card">
+          <span class="alert-icon"><svg class="icon"><use href="#i-bell"/></svg></span>
+          <div class="alert-text">
+            <h3>Insulin glargine 100 IU/ml</h3>
+            <p>Waiting – we will text you when a pharmacy within 5 km restocks</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="panel-head">
+          <h2 class="panel-title">Recent searches</h2>
+          <a href="#" class="panel-link">View all</a>
+        </div>
+
+        <a href="#" class="recent-row"><svg class="icon"><use href="#i-pill"/></svg><span>Amlodipine 5mg</span><svg class="icon recent-arrow"><use href="#i-arrow"/></svg></a>
+        <a href="#" class="recent-row"><svg class="icon"><use href="#i-pill"/></svg><span>Paracetamol 500mg</span><svg class="icon recent-arrow"><use href="#i-arrow"/></svg></a>
+        <a href="#" class="recent-row"><svg class="icon"><use href="#i-pill"/></svg><span>Cetirizine 10mg</span><svg class="icon recent-arrow"><use href="#i-arrow"/></svg></a>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="panel-title">Open near you now</h2>
+
+        <a href="#" class="open-row">
+          <div>
+            <h3>HealthyPlus Pharmacy</h3>
+            <p>Wurukum Roundabout · 0.7 km</p>
+          </div>
+          <span class="tag tag-open">Open · closes 10 PM</span>
+        </a>
+
+        <a href="#" class="open-row">
+          <div>
+            <h3>Benny Pharmacy</h3>
+            <p>Gboko Road, North Bank · 2.1 km</p>
+          </div>
+          <span class="tag tag-open">Open 24 hours</span>
+        </a>
+      </section>
+    </aside>
+  </main>
+</body>
+
+</body>
+</html>
