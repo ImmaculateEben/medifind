@@ -65,8 +65,16 @@
         New to MediFind?
         <a href="signup.html" class="inline-flex items-center h-11 px-1 font-bold text-brand-light">Create an account</a>
       </p>
-      <a href="portal-dashboard.html" class="h-11 flex items-center justify-center text-sm font-semibold text-brand-light">Pharmacy staff? Log in to the portal</a>
-      <a href="admin-verify.html" class="h-11 flex items-center justify-center text-sm font-semibold text-muted">MediFind team? Admin sign-in</a>
+      <p class="text-sm text-center text-muted">Pharmacy staff and the MediFind team log in here too.</p>
+
+      <!-- Demo accounts for testing (js/auth.js fills in the list from data.js) -->
+      <details open class="mt-6 bg-white border border-line rounded-2xl p-4">
+        <summary class="min-h-11 flex items-center font-bold cursor-pointer">Demo accounts for testing</summary>
+        <p class="text-sm text-muted">The backend is not ready yet, so use one of these.
+          Every account uses the password <strong id="demo-password" class="text-ink"></strong>.
+          Tap <strong>Use</strong> to fill in the form, then <strong>Log in</strong>.</p>
+        <div id="demo-accounts" class="mt-2"></div>
+      </details>
     </section>
 
   </main>

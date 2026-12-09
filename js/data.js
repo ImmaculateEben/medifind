@@ -34,7 +34,29 @@ const sampleMedicines = [
   { id: 7, name: 'Insulin glargine 100 IU/ml', generic: 'insulin glargine', brand: 'Lantus', form: 'Pen', pack: '3ml', category: 'Diabetes', alsoSearched: 'insuline, lantus pen', needsPrescription: true },
   { id: 8, name: 'Ventolin inhaler 100mcg', generic: 'salbutamol', brand: 'Ventolin', form: 'Inhaler', pack: '200 puffs', category: 'Asthma', alsoSearched: 'inhaler, ventoline, salbutamol inhaler', needsPrescription: false },
   { id: 9, name: 'Cetirizine 10mg', generic: 'cetirizine', brand: 'Zyrtec', form: 'Tablet', pack: 'pack of 10', category: 'Allergy', alsoSearched: 'cetrizine, zyrtec', needsPrescription: false },
-  { id: 10, name: 'Lisinopril 10mg', generic: 'lisinopril', brand: 'Zestril', form: 'Tablet', pack: 'pack of 28', category: 'Blood pressure', alsoSearched: 'lisinopryl', needsPrescription: true }
+  { id: 10, name: 'Lisinopril 10mg', generic: 'lisinopril', brand: 'Zestril', form: 'Tablet', pack: 'pack of 28', category: 'Blood pressure', alsoSearched: 'lisinopryl', needsPrescription: true },
+  { id: 11, name: 'Lonart DS 80/480mg', generic: 'artemether/lumefantrine', brand: 'Lonart', form: 'Tablet', pack: 'pack of 6', category: 'Malaria', alsoSearched: 'lonart, lonard, lonart ds', needsPrescription: false },
+  { id: 12, name: 'P-Alaxin 40/320mg', generic: 'dihydroartemisinin/piperaquine', brand: 'P-Alaxin', form: 'Tablet', pack: 'pack of 9', category: 'Malaria', alsoSearched: 'palaxin, p alaxin, p-alaxin', needsPrescription: false },
+  { id: 13, name: 'Ibuprofen 400mg', generic: 'ibuprofen', brand: 'Brufen', form: 'Tablet', pack: 'pack of 10', category: 'Pain & fever', alsoSearched: 'brufen, ibuprofin, ibuprophen', needsPrescription: false },
+  { id: 14, name: 'Diclofenac 50mg', generic: 'diclofenac', brand: 'Voltaren, Cataflam', form: 'Tablet', pack: 'pack of 20', category: 'Pain & fever', alsoSearched: 'diclo, diclofenec, cataflam', needsPrescription: true },
+  { id: 15, name: 'Paracetamol syrup 120mg/5ml', generic: 'paracetamol', brand: 'Emzor, Calpol', form: 'Syrup', pack: '100ml bottle', category: 'Pain & fever', alsoSearched: 'calpol, pcm syrup, children paracetamol', needsPrescription: false },
+  { id: 16, name: 'Amoxicillin 500mg', generic: 'amoxicillin', brand: 'Amoxil', form: 'Capsule', pack: 'pack of 21', category: 'Antibiotics', alsoSearched: 'amoxil, amoxyl, amoxicilin', needsPrescription: true },
+  { id: 17, name: 'Ciprofloxacin 500mg', generic: 'ciprofloxacin', brand: 'Ciprotab', form: 'Tablet', pack: 'pack of 10', category: 'Antibiotics', alsoSearched: 'cipro, ciprotab, ciprofloxacine', needsPrescription: true },
+  { id: 18, name: 'Metronidazole 400mg', generic: 'metronidazole', brand: 'Flagyl', form: 'Tablet', pack: 'pack of 21', category: 'Antibiotics', alsoSearched: 'flagyl, metro, metronidazol', needsPrescription: true },
+  { id: 19, name: 'Azithromycin 500mg', generic: 'azithromycin', brand: 'Zithromax', form: 'Tablet', pack: 'pack of 3', category: 'Antibiotics', alsoSearched: 'azithro, zithromax, azitromycin', needsPrescription: true },
+  { id: 20, name: 'Atenolol 50mg', generic: 'atenolol', brand: 'Tenormin', form: 'Tablet', pack: 'pack of 28', category: 'Blood pressure', alsoSearched: 'atenol, tenormin', needsPrescription: true },
+  { id: 21, name: 'Glibenclamide 5mg', generic: 'glibenclamide', brand: 'Daonil', form: 'Tablet', pack: 'pack of 28', category: 'Diabetes', alsoSearched: 'daonil, glibenclamid', needsPrescription: true },
+  { id: 22, name: 'Omeprazole 20mg', generic: 'omeprazole', brand: 'Losec', form: 'Capsule', pack: 'pack of 14', category: 'Stomach', alsoSearched: 'omeprazol, losec, ulcer drug', needsPrescription: false },
+  { id: 23, name: 'Gaviscon liquid', generic: 'sodium alginate', brand: 'Gaviscon', form: 'Syrup', pack: '200ml bottle', category: 'Stomach', alsoSearched: 'gaviscon, antacid, heartburn', needsPrescription: false },
+  { id: 24, name: 'Loratadine 10mg', generic: 'loratadine', brand: 'Clarityn', form: 'Tablet', pack: 'pack of 10', category: 'Allergy', alsoSearched: 'claritin, clarityn, loratidine', needsPrescription: false },
+  { id: 25, name: 'Chlorphenamine 4mg', generic: 'chlorphenamine', brand: 'Piriton', form: 'Tablet', pack: 'pack of 30', category: 'Allergy', alsoSearched: 'piriton, chlorpheniramine, cpm', needsPrescription: false },
+  { id: 26, name: 'Beclometasone inhaler 100mcg', generic: 'beclometasone', brand: 'Clenil', form: 'Inhaler', pack: '200 puffs', category: 'Asthma', alsoSearched: 'becotide, clenil, brown inhaler', needsPrescription: true },
+  { id: 27, name: 'Benylin cough syrup', generic: 'diphenhydramine', brand: 'Benylin', form: 'Syrup', pack: '100ml bottle', category: 'Cough & cold', alsoSearched: 'benylin, cough syrup, cough medicine', needsPrescription: false },
+  { id: 28, name: 'Folic acid 5mg', generic: 'folic acid', brand: 'Generic', form: 'Tablet', pack: 'pack of 28', category: 'Vitamins', alsoSearched: 'folic, folate, pregnancy vitamin', needsPrescription: false },
+  { id: 29, name: 'Ferrous sulphate 200mg', generic: 'ferrous sulphate', brand: 'Generic', form: 'Tablet', pack: 'pack of 28', category: 'Vitamins', alsoSearched: 'iron tablets, fersolate, blood tonic', needsPrescription: false },
+  { id: 30, name: 'Albendazole 400mg', generic: 'albendazole', brand: 'Zentel', form: 'Tablet', pack: 'pack of 1', category: 'Deworming', alsoSearched: 'zentel, albendazol, worm tablet', needsPrescription: false },
+  { id: 31, name: 'Hydrocortisone cream 1%', generic: 'hydrocortisone', brand: 'Generic', form: 'Cream', pack: '15g tube', category: 'Skin', alsoSearched: 'hydrocortisone, steroid cream, itch cream', needsPrescription: false },
+  { id: 32, name: 'Chloramphenicol eye drops 0.5%', generic: 'chloramphenicol', brand: 'Generic', form: 'Drops', pack: '10ml bottle', category: 'Eye care', alsoSearched: 'eye drops, chloramphenicol, eye infection', needsPrescription: true }
 ];
 
 const medicines = loadList('medifind-medicines', sampleMedicines);
@@ -51,7 +73,11 @@ const pharmacies = [
   { id: 3, name: 'Bola Care Pharmacy', initials: 'BC', area: 'Old GRA', address: '3 Ankpa Road, Old GRA, Makurdi', landmark: 'Near the GRA police post', phone: '0803 000 1103', distanceKm: 2.6, rating: 4.2, reviews: 17, lat: 7.73795, lng: 8.52845, mapX: 39.4, mapY: 40.0, isOpen: false, hours: 'Closed · opens 8:00 AM' },
   { id: 4, name: 'Doose Family Pharmacy', initials: 'DF', area: 'Modern Market', address: 'Modern Market Road, Makurdi', landmark: 'Gate 2 of Modern Market', phone: '0803 000 1104', distanceKm: 3.4, rating: 4.4, reviews: 22, lat: 7.72458, lng: 8.50759, mapX: 14.9, mapY: 61.2, isOpen: true, hours: 'Open now · closes 8:00 PM' },
   { id: 5, name: 'Benny Pharmacy', initials: 'BP', area: 'North Bank', address: 'Gboko Road, North Bank, Makurdi', landmark: 'After the old bridge', phone: '0803 000 1105', distanceKm: 4.2, rating: 4.8, reviews: 63, lat: 7.74768, lng: 8.54563, mapX: 59.6, mapY: 24.6, isOpen: true, hours: 'Open 24 hours' },
-  { id: 6, name: 'Kanshio Community Pharmacy', initials: 'KC', area: 'Kanshio', address: 'Kanshio Junction, Makurdi', landmark: 'Opposite the Kanshio primary school', phone: '0803 000 1106', distanceKm: 4.8, rating: 4.1, reviews: 9, lat: 7.70958, lng: 8.56854, mapX: 86.5, mapY: 84.9, isOpen: true, hours: 'Open now · closes 9:30 PM' }
+  { id: 6, name: 'Kanshio Community Pharmacy', initials: 'KC', area: 'Kanshio', address: 'Kanshio Junction, Makurdi', landmark: 'Opposite the Kanshio primary school', phone: '0803 000 1106', distanceKm: 4.8, rating: 4.1, reviews: 9, lat: 7.70958, lng: 8.56854, mapX: 86.5, mapY: 84.9, isOpen: true, hours: 'Open now · closes 9:30 PM' },
+  { id: 7, name: 'Wadata Health Pharmacy', initials: 'WH', area: 'Wadata', address: 'Wadata Market Road, Wadata, Makurdi', landmark: 'Behind Wadata Market', phone: '0803 000 1107', distanceKm: 3.8, rating: 4.3, reviews: 19, lat: 7.73961, lng: 8.51466, mapX: 22.0, mapY: 36.0, isOpen: true, hours: 'Open now · closes 8:00 PM' },
+  { id: 8, name: 'Riverside Pharmacy', initials: 'RP', area: 'North Bank', address: 'Lafia Road, North Bank, Makurdi', landmark: 'On the way to the university', phone: '0803 000 1108', distanceKm: 5.8, rating: 4.0, reviews: 12, lat: 7.75415, lng: 8.55807, mapX: 73.0, mapY: 13.0, isOpen: false, hours: 'Closed · opens 8:00 AM' },
+  { id: 9, name: 'Unity Pharmacy', initials: 'UP', area: 'Gboko Road', address: 'Makurdi-Gboko Road, Makurdi', landmark: 'Near the hospital gate', phone: '0803 000 1109', distanceKm: 4.5, rating: 4.6, reviews: 34, lat: 7.72381, lng: 8.56743, mapX: 84.0, mapY: 61.0, isOpen: true, hours: 'Open 24 hours' },
+  { id: 10, name: 'Shalom Pharmacy', initials: 'SP', area: 'High Level', address: 'Off Old Otukpo Road, High Level, Makurdi', landmark: 'Behind the filling station', phone: '0803 000 1110', distanceKm: 0.9, rating: 4.4, reviews: 26, lat: 7.70927, lng: 8.53083, mapX: 41.0, mapY: 84.0, isOpen: true, hours: 'Open now · closes 9:30 PM' }
 ];
 
 
@@ -107,7 +133,187 @@ const sampleStock = [
   { pharmacyId: 6, medicineId: 9, price: 800, packs: 12 },
 
   { pharmacyId: 2, medicineId: 10, price: 2400, packs: 8 },
-  { pharmacyId: 5, medicineId: 10, price: 2300, packs: 5 }
+  { pharmacyId: 5, medicineId: 10, price: 2300, packs: 5 },
+
+  { pharmacyId: 8, medicineId: 1, price: 2300, packs: 26 },
+  { pharmacyId: 9, medicineId: 1, price: 2300, packs: 0 },
+  { pharmacyId: 10, medicineId: 1, price: 2100, packs: 17 },
+
+  { pharmacyId: 7, medicineId: 2, price: 2900, packs: 4 },
+  { pharmacyId: 8, medicineId: 2, price: 3150, packs: 0 },
+
+  { pharmacyId: 7, medicineId: 3, price: 5600, packs: 14 },
+  { pharmacyId: 8, medicineId: 3, price: 5800, packs: 12 },
+  { pharmacyId: 9, medicineId: 3, price: 6250, packs: 29 },
+  { pharmacyId: 10, medicineId: 3, price: 5650, packs: 0 },
+
+  { pharmacyId: 7, medicineId: 5, price: 500, packs: 39 },
+  { pharmacyId: 9, medicineId: 5, price: 550, packs: 1 },
+
+  { pharmacyId: 7, medicineId: 6, price: 1900, packs: 4 },
+  { pharmacyId: 9, medicineId: 6, price: 1700, packs: 11 },
+  { pharmacyId: 10, medicineId: 6, price: 1850, packs: 15 },
+
+  { pharmacyId: 7, medicineId: 8, price: 4450, packs: 24 },
+  { pharmacyId: 8, medicineId: 8, price: 4600, packs: 17 },
+  { pharmacyId: 9, medicineId: 8, price: 4250, packs: 34 },
+  { pharmacyId: 10, medicineId: 8, price: 4650, packs: 26 },
+
+  { pharmacyId: 7, medicineId: 9, price: 900, packs: 2 },
+  { pharmacyId: 9, medicineId: 9, price: 800, packs: 1 },
+
+  { pharmacyId: 7, medicineId: 10, price: 2450, packs: 18 },
+  { pharmacyId: 10, medicineId: 10, price: 2200, packs: 4 },
+
+  { pharmacyId: 4, medicineId: 11, price: 4550, packs: 36 },
+  { pharmacyId: 7, medicineId: 11, price: 4600, packs: 8 },
+  { pharmacyId: 10, medicineId: 11, price: 4250, packs: 31 },
+
+  { pharmacyId: 1, medicineId: 12, price: 5050, packs: 30 },
+  { pharmacyId: 3, medicineId: 12, price: 4900, packs: 40 },
+  { pharmacyId: 5, medicineId: 12, price: 4950, packs: 2 },
+  { pharmacyId: 6, medicineId: 12, price: 5100, packs: 21 },
+  { pharmacyId: 7, medicineId: 12, price: 5000, packs: 37 },
+  { pharmacyId: 9, medicineId: 12, price: 5200, packs: 0 },
+
+  { pharmacyId: 1, medicineId: 13, price: 750, packs: 28 },
+  { pharmacyId: 2, medicineId: 13, price: 750, packs: 17 },
+  { pharmacyId: 3, medicineId: 13, price: 650, packs: 26 },
+  { pharmacyId: 4, medicineId: 13, price: 700, packs: 29 },
+  { pharmacyId: 6, medicineId: 13, price: 650, packs: 15 },
+  { pharmacyId: 7, medicineId: 13, price: 750, packs: 23 },
+  { pharmacyId: 8, medicineId: 13, price: 700, packs: 10 },
+  { pharmacyId: 9, medicineId: 13, price: 750, packs: 28 },
+
+  { pharmacyId: 1, medicineId: 14, price: 900, packs: 5 },
+  { pharmacyId: 2, medicineId: 14, price: 900, packs: 12 },
+  { pharmacyId: 3, medicineId: 14, price: 900, packs: 20 },
+  { pharmacyId: 4, medicineId: 14, price: 1000, packs: 8 },
+  { pharmacyId: 6, medicineId: 14, price: 900, packs: 21 },
+  { pharmacyId: 7, medicineId: 14, price: 850, packs: 22 },
+  { pharmacyId: 8, medicineId: 14, price: 950, packs: 29 },
+  { pharmacyId: 9, medicineId: 14, price: 850, packs: 28 },
+
+  { pharmacyId: 1, medicineId: 15, price: 1250, packs: 36 },
+  { pharmacyId: 3, medicineId: 15, price: 1150, packs: 36 },
+  { pharmacyId: 8, medicineId: 15, price: 1150, packs: 26 },
+  { pharmacyId: 10, medicineId: 15, price: 1150, packs: 37 },
+
+  { pharmacyId: 1, medicineId: 16, price: 2400, packs: 37 },
+  { pharmacyId: 2, medicineId: 16, price: 2700, packs: 17 },
+  { pharmacyId: 3, medicineId: 16, price: 2300, packs: 4 },
+  { pharmacyId: 4, medicineId: 16, price: 2450, packs: 36 },
+  { pharmacyId: 5, medicineId: 16, price: 2350, packs: 3 },
+  { pharmacyId: 6, medicineId: 16, price: 2550, packs: 15 },
+  { pharmacyId: 7, medicineId: 16, price: 2600, packs: 12 },
+  { pharmacyId: 9, medicineId: 16, price: 2600, packs: 29 },
+  { pharmacyId: 10, medicineId: 16, price: 2550, packs: 4 },
+
+  { pharmacyId: 1, medicineId: 17, price: 1750, packs: 0 },
+  { pharmacyId: 2, medicineId: 17, price: 1850, packs: 30 },
+  { pharmacyId: 5, medicineId: 17, price: 1800, packs: 17 },
+  { pharmacyId: 6, medicineId: 17, price: 1900, packs: 23 },
+  { pharmacyId: 8, medicineId: 17, price: 1950, packs: 0 },
+  { pharmacyId: 9, medicineId: 17, price: 1900, packs: 3 },
+  { pharmacyId: 10, medicineId: 17, price: 1850, packs: 3 },
+
+  { pharmacyId: 3, medicineId: 18, price: 1000, packs: 0 },
+  { pharmacyId: 5, medicineId: 18, price: 850, packs: 7 },
+  { pharmacyId: 7, medicineId: 18, price: 900, packs: 7 },
+
+  { pharmacyId: 1, medicineId: 19, price: 3650, packs: 23 },
+  { pharmacyId: 4, medicineId: 19, price: 3450, packs: 35 },
+  { pharmacyId: 5, medicineId: 19, price: 3850, packs: 24 },
+  { pharmacyId: 6, medicineId: 19, price: 3600, packs: 8 },
+  { pharmacyId: 7, medicineId: 19, price: 3800, packs: 13 },
+  { pharmacyId: 9, medicineId: 19, price: 3400, packs: 1 },
+  { pharmacyId: 10, medicineId: 19, price: 3400, packs: 22 },
+
+  { pharmacyId: 1, medicineId: 20, price: 1450, packs: 12 },
+  { pharmacyId: 2, medicineId: 20, price: 1550, packs: 0 },
+  { pharmacyId: 4, medicineId: 20, price: 1650, packs: 24 },
+  { pharmacyId: 5, medicineId: 20, price: 1550, packs: 10 },
+  { pharmacyId: 6, medicineId: 20, price: 1450, packs: 37 },
+
+  { pharmacyId: 1, medicineId: 21, price: 1200, packs: 36 },
+  { pharmacyId: 4, medicineId: 21, price: 1300, packs: 30 },
+  { pharmacyId: 9, medicineId: 21, price: 1200, packs: 24 },
+  { pharmacyId: 10, medicineId: 21, price: 1250, packs: 7 },
+
+  { pharmacyId: 1, medicineId: 22, price: 1550, packs: 11 },
+  { pharmacyId: 4, medicineId: 22, price: 1650, packs: 4 },
+  { pharmacyId: 6, medicineId: 22, price: 1500, packs: 0 },
+  { pharmacyId: 10, medicineId: 22, price: 1750, packs: 16 },
+
+  { pharmacyId: 1, medicineId: 23, price: 5250, packs: 34 },
+  { pharmacyId: 2, medicineId: 23, price: 5400, packs: 30 },
+  { pharmacyId: 3, medicineId: 23, price: 5350, packs: 13 },
+  { pharmacyId: 4, medicineId: 23, price: 5800, packs: 27 },
+  { pharmacyId: 8, medicineId: 23, price: 5200, packs: 2 },
+  { pharmacyId: 9, medicineId: 23, price: 5750, packs: 0 },
+  { pharmacyId: 10, medicineId: 23, price: 5700, packs: 36 },
+
+  { pharmacyId: 1, medicineId: 24, price: 950, packs: 24 },
+  { pharmacyId: 4, medicineId: 24, price: 1000, packs: 3 },
+  { pharmacyId: 6, medicineId: 24, price: 1100, packs: 35 },
+  { pharmacyId: 10, medicineId: 24, price: 1000, packs: 24 },
+
+  { pharmacyId: 1, medicineId: 25, price: 550, packs: 3 },
+  { pharmacyId: 4, medicineId: 25, price: 500, packs: 35 },
+  { pharmacyId: 5, medicineId: 25, price: 500, packs: 29 },
+  { pharmacyId: 6, medicineId: 25, price: 500, packs: 21 },
+  { pharmacyId: 9, medicineId: 25, price: 500, packs: 0 },
+
+  { pharmacyId: 1, medicineId: 26, price: 9800, packs: 23 },
+  { pharmacyId: 3, medicineId: 26, price: 9250, packs: 38 },
+  { pharmacyId: 4, medicineId: 26, price: 9550, packs: 25 },
+  { pharmacyId: 6, medicineId: 26, price: 8750, packs: 33 },
+  { pharmacyId: 7, medicineId: 26, price: 8300, packs: 35 },
+  { pharmacyId: 8, medicineId: 26, price: 8500, packs: 33 },
+  { pharmacyId: 10, medicineId: 26, price: 9250, packs: 0 },
+
+  { pharmacyId: 1, medicineId: 27, price: 2750, packs: 23 },
+  { pharmacyId: 3, medicineId: 27, price: 2600, packs: 34 },
+  { pharmacyId: 5, medicineId: 27, price: 2650, packs: 20 },
+  { pharmacyId: 6, medicineId: 27, price: 2950, packs: 7 },
+  { pharmacyId: 8, medicineId: 27, price: 2700, packs: 33 },
+  { pharmacyId: 9, medicineId: 27, price: 2800, packs: 30 },
+  { pharmacyId: 10, medicineId: 27, price: 3050, packs: 5 },
+
+  { pharmacyId: 1, medicineId: 28, price: 400, packs: 11 },
+  { pharmacyId: 2, medicineId: 28, price: 450, packs: 29 },
+  { pharmacyId: 3, medicineId: 28, price: 450, packs: 1 },
+  { pharmacyId: 6, medicineId: 28, price: 450, packs: 25 },
+  { pharmacyId: 8, medicineId: 28, price: 400, packs: 30 },
+  { pharmacyId: 9, medicineId: 28, price: 400, packs: 10 },
+  { pharmacyId: 10, medicineId: 28, price: 400, packs: 14 },
+
+  { pharmacyId: 1, medicineId: 29, price: 550, packs: 35 },
+  { pharmacyId: 2, medicineId: 29, price: 600, packs: 22 },
+  { pharmacyId: 7, medicineId: 29, price: 650, packs: 0 },
+  { pharmacyId: 8, medicineId: 29, price: 600, packs: 17 },
+
+  { pharmacyId: 1, medicineId: 30, price: 450, packs: 14 },
+  { pharmacyId: 7, medicineId: 30, price: 450, packs: 24 },
+  { pharmacyId: 9, medicineId: 30, price: 500, packs: 14 },
+  { pharmacyId: 10, medicineId: 30, price: 450, packs: 26 },
+
+  { pharmacyId: 1, medicineId: 31, price: 1450, packs: 22 },
+  { pharmacyId: 2, medicineId: 31, price: 1400, packs: 5 },
+  { pharmacyId: 3, medicineId: 31, price: 1400, packs: 23 },
+  { pharmacyId: 4, medicineId: 31, price: 1450, packs: 16 },
+  { pharmacyId: 5, medicineId: 31, price: 1600, packs: 0 },
+  { pharmacyId: 6, medicineId: 31, price: 1600, packs: 17 },
+  { pharmacyId: 9, medicineId: 31, price: 1450, packs: 26 },
+  { pharmacyId: 10, medicineId: 31, price: 1450, packs: 16 },
+
+  { pharmacyId: 1, medicineId: 32, price: 1200, packs: 19 },
+  { pharmacyId: 3, medicineId: 32, price: 1400, packs: 32 },
+  { pharmacyId: 5, medicineId: 32, price: 1300, packs: 4 },
+  { pharmacyId: 6, medicineId: 32, price: 1300, packs: 27 },
+  { pharmacyId: 7, medicineId: 32, price: 1250, packs: 22 },
+  { pharmacyId: 8, medicineId: 32, price: 1300, packs: 26 },
+  { pharmacyId: 10, medicineId: 32, price: 1250, packs: 3 }
 ];
 
 // The stock list every page uses: the saved one, or the sample above the first time.
@@ -303,6 +509,52 @@ function saveUser(user) {
 }
 
 
+// ---------- Demo accounts (for testing until the backend is ready) ----------
+// login.html lists these, so anyone can test the site as a patient,
+// as the staff of any of the 10 pharmacies, or as a MediFind admin.
+// They are made-up people. Every account uses the same password.
+const DEMO_PASSWORD = 'demo1234';
+
+const demoAccounts = [
+  { role: 'patient', firstName: 'Mama', lastName: 'Doose', phone: '0803 000 4417', email: 'patient@example.com' },
+  { role: 'admin', name: 'MediFind Admin', phone: '', email: 'admin@example.com' },
+  // role 'pharmacy': job is shown under their name in the portal
+  { role: 'pharmacy', pharmacyId: 1, name: 'Pharm. Aondoakaa', initials: 'PA', job: 'Owner', phone: '0803 000 1101', email: 'greencare@example.com' },
+  { role: 'pharmacy', pharmacyId: 2, name: 'Pharm. Ngozi Eze', initials: 'NE', job: 'Owner', phone: '0803 000 1102', email: 'healthyplus@example.com' },
+  { role: 'pharmacy', pharmacyId: 3, name: 'Pharm. Bola Adeyemi', initials: 'BA', job: 'Owner', phone: '0803 000 1103', email: 'bolacare@example.com' },
+  { role: 'pharmacy', pharmacyId: 4, name: 'Pharm. Doose Agber', initials: 'DA', job: 'Owner', phone: '0803 000 1104', email: 'doosefamily@example.com' },
+  { role: 'pharmacy', pharmacyId: 5, name: 'Pharm. Benedict Ochoga', initials: 'BO', job: 'Owner', phone: '0803 000 1105', email: 'benny@example.com' },
+  { role: 'pharmacy', pharmacyId: 6, name: 'Pharm. Mnena Tyokase', initials: 'MT', job: 'Pharmacist', phone: '0803 000 1106', email: 'kanshio@example.com' },
+  { role: 'pharmacy', pharmacyId: 7, name: 'Pharm. Musa Abdullahi', initials: 'MA', job: 'Owner', phone: '0803 000 1107', email: 'wadata@example.com' },
+  { role: 'pharmacy', pharmacyId: 8, name: 'Pharm. Ene Ogbu', initials: 'EO', job: 'Owner', phone: '0803 000 1108', email: 'riverside@example.com' },
+  { role: 'pharmacy', pharmacyId: 9, name: 'Pharm. Terkaa Iorliam', initials: 'TI', job: 'Owner', phone: '0803 000 1109', email: 'unity@example.com' },
+  { role: 'pharmacy', pharmacyId: 10, name: 'Pharm. Grace Ochai', initials: 'GO', job: 'Pharmacist', phone: '0803 000 1110', email: 'shalom@example.com' }
+];
+
+// "0803 000 4417" -> "08030004417" and "Admin@Example.com" -> "admin@example.com",
+// so people can type a phone number with or without spaces.
+function cleanLogin(text) {
+  if (!text) {
+    return '';
+  }
+  return text.replaceAll(' ', '').toLowerCase();
+}
+
+// The demo account with this phone number or email, or null if there is none.
+function findDemoAccount(phoneOrEmail) {
+  const typed = cleanLogin(phoneOrEmail);
+  if (typed === '') {
+    return null;
+  }
+  for (const account of demoAccounts) {
+    if (cleanLogin(account.email) === typed || cleanLogin(account.phone) === typed) {
+      return account;
+    }
+  }
+  return null;
+}
+
+
 // Reservations.
 // status is one of: 'pending' (waiting for the pharmacy), 'confirmed' (ready for pickup),
 // 'rejected', 'expired', 'cancelled' or 'collected'.
@@ -367,6 +619,18 @@ const sampleReservations = [
     code: 'MF-5655', medicineId: 1, pharmacyId: 1, quantity: 2, price: 2300,
     name: 'Blessing Ikwue', phone: '0805 000 8891', hasPrescription: true,
     status: 'collected', createdAt: Date.now() - 260 * ONE_MINUTE, confirmedAt: Date.now() - 250 * ONE_MINUTE
+  },
+
+  // Patients at two of the other pharmacies (log in as their staff to see them)
+  {
+    code: 'MF-7104', medicineId: 16, pharmacyId: 7, quantity: 1, price: 2600,
+    name: 'Aisha Bello', phone: '0806 000 7741', hasPrescription: true,
+    status: 'pending', createdAt: Date.now() - 6 * ONE_MINUTE, confirmedAt: null
+  },
+  {
+    code: 'MF-7230', medicineId: 13, pharmacyId: 9, quantity: 2, price: 750,
+    name: 'Peter Agbo', phone: '0703 000 5520', hasPrescription: false,
+    status: 'confirmed', createdAt: Date.now() - 50 * ONE_MINUTE, confirmedAt: Date.now() - 42 * ONE_MINUTE
   }
 ];
 
@@ -514,7 +778,21 @@ function addRecentSearch(text) {
 // ============================================================
 
 // The pharmacy staff member who is logged in to the portal (sample).
-const portalUser = { name: 'Pharm. Aondoakaa', initials: 'PA', role: 'Owner', pharmacyId: 1 };
+// The pharmacy staff member using the portal. Logging in with a pharmacy
+// demo account saves them (see login.html). Before that, it is GreenCare's owner.
+const portalUser = getPortalUser();
+
+function getPortalUser() {
+  const saved = localStorage.getItem('medifind-staff');
+  if (saved === null) {
+    return { name: 'Pharm. Aondoakaa', initials: 'PA', role: 'Owner', pharmacyId: 1 };
+  }
+  return JSON.parse(saved);
+}
+
+function savePortalUser(staff) {
+  localStorage.setItem('medifind-staff', JSON.stringify(staff));
+}
 
 // Low stock = fewer than 5 packs left (the PRD's reorder level).
 const LOW_STOCK = 5;

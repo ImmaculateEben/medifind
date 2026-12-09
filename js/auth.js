@@ -119,8 +119,81 @@ if (loginForm) {
       return;
     }
 
-    // No backend yet, so any filled-in details log you in, and we do not
-    // check who it is: you see whichever patient is saved in this browser.
-    window.location.href = 'home.html';
+    // No backend yet, so we check the demo accounts in data.js.
+    const account = findDemoAccount(phoneOrEmail);
+    if (account !== null) {
+      if (password !== DEMO_PASSWORD) {
+        showError('That password is not right. Every demo account uses the password ' + DEMO_PASSWORD + '.');
+        return;
+      }
+      logInAs(account);
+      return;
+    }
+
+    // Someone who signed up in this browser can log in with their own phone or email.
+    // (We never save passwords in the browser, so we cannot check theirs.)
+    const savedUser = localStorage.getItem('medifind-user');
+    if (savedUser !== null) {
+      const user = JSON.parse(savedUser);
+      const typed = cleanLogin(phoneOrEmail);
+      if (cleanLogin(user.phone) === typed || cleanLogin(user.email) === typed) {
+        window.location.href = 'home.html';
+        return;
+      }
+    }
+
+    showError('We could not find that account. Check the phone number or email, or use a demo account below.');
   });
+
+  showDemoAccounts();
+}
+
+// Open the right part of MediFind for this demo account.
+function logInAs(account) {
+  if (account.role === 'patient') {
+    saveUser({ firstName: account.firstName, lastName: account.lastName, phone: account.phone, email: account.email });
+    window.location.href = 'home.html';
+  } else if (account.role === 'pharmacy') {
+    // savePortalUser() is in data.js. The portal pages show this pharmacy.
+    savePortalUser({ name: account.name, initials: account.initials, role: account.job, pharmacyId: account.pharmacyId });
+    window.location.href = 'portal-dashboard.html';
+  } else {
+    window.location.href = 'admin-verify.html';
+  }
+}
+
+// The list of demo accounts under the form. "Use" fills in the form.
+function showDemoAccounts() {
+  document.getElementById('demo-password').textContent = DEMO_PASSWORD;
+
+  let html = '';
+  for (const account of demoAccounts) {
+    let who = 'Patient · ' + account.firstName + ' ' + account.lastName;
+    if (account.role === 'admin') {
+      who = 'MediFind admin';
+    } else if (account.role === 'pharmacy') {
+      who = 'Pharmacy staff · ' + getPharmacy(account.pharmacyId).name;
+    }
+
+    html += `
+      <div class="py-2 border-t border-line flex items-center gap-3">
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-bold">${who}</p>
+          <p class="text-sm text-muted break-all">${account.email}</p>
+        </div>
+        <button type="button" data-email="${account.email}" class="use-account shrink-0 h-11 px-4 rounded-xl border border-line text-brand font-bold hover:border-brand-light">Use</button>
+      </div>
+    `;
+  }
+
+  const box = document.getElementById('demo-accounts');
+  box.innerHTML = html;
+
+  for (const button of box.querySelectorAll('.use-account')) {
+    button.addEventListener('click', function () {
+      document.getElementById('phone-or-email').value = button.dataset.email;
+      document.getElementById('password').value = DEMO_PASSWORD;
+      window.scrollTo(0, 0);
+    });
+  }
 }
