@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock · MediFind Pharmacy Portal</title>
+  <link rel="stylesheet" href="css/stock.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-icon">
+          <img src="images/medifind-logo.webp.png" alt="">
+        </span>
+        <span class="brand-copy">
+          <strong>MediFind</strong>
+          <small>Pharmacy portal</small>
+        </span>
+      </a>
+
+      <a class="pharmacy-chip" href="register.html">
+        <strong>GreenCare Pharmacy</strong>
+        <span>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4.6 8.1 6.7 10.2 11.4 5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          PCN verified · High Level
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Pharmacy portal">
+        <a href="dashboard.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="reservations.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M3.5 9.5h17M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          Reservations
+          <span class="count" aria-label="4 waiting">4</span>
+        </a>
+        <a class="active" href="stock.html" aria-current="page">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 8.5 12 4.5l8 4v9.2a1.5 1.5 0 0 1-.9 1.4L12 21.5 4.9 19.1A1.5 1.5 0 0 1 4 17.7V8.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M12 12.2V21M4.2 8.8 12 12.2l7.8-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          Stock
+        </a>
+        <a href="bulk-import.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M12 16V6M12 6 8.5 9.5M12 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 16.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          Bulk CSV Import
+        </a>
+        <a href="insights.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M7 16.5v-4.2M12 16.5V7.5M17 16.5v-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          Insights
+        </a>
+        <a href="register.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4.5 10.5 12 4.5l7.5 6v8.2a1.2 1.2 0 0 1-1.2 1.2h-4.2v-5.2H9.9v5.2H5.7a1.2 1.2 0 0 1-1.2-1.2v-8.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          Pharmacy profile
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <a class="user-link" href="register.html">
+          <span class="avatar" aria-hidden="true">PA</span>
+          <span>
+            <strong>Pharm. Aondoakaa</strong>
+            <small>Owner</small>
+          </span>
+        </a>
+        <button class="logout" id="logout-btn" type="button" aria-label="Log out">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M10 7V5.8A1.8 1.8 0 0 1 11.8 4h6.4A1.8 1.8 0 0 1 20 5.8v12.4a1.8 1.8 0 0 1-1.8 1.8h-6.4A1.8 1.8 0 0 1 10 18.2V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M13.5 12H4M6.5 9.2 3.7 12l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="nav-backdrop" hidden></div>
+
+    <main class="main">
+      <header class="page-head">
+        <div class="title-block">
+          <div class="title-wrap">
+            <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <h1>Stock</h1>
+          </div>
+          <p class="subhead" id="stock-meta">142 medicines listed · last full update today at 8:05 AM</p>
+        </div>
+        <div class="head-actions">
+          <a class="btn-import" href="bulk-import.html">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M12 16V6M12 6 8.5 9.5M12 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 16.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Import CSV
+          </a>
+          <button class="changes-btn" id="changes-btn" type="button" disabled>No changes</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <section class="panel inventory" aria-labelledby="inventory-title">
+          <h2 class="visually-hidden" id="inventory-title">Medicine inventory</h2>
+          <div class="toolbar">
+            <label class="search">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span class="visually-hidden">Search your stock</span>
+              <input id="stock-search" type="search" placeholder="Search your stock" autocomplete="off">
+            </label>
+            <div class="filters" role="group" aria-label="Stock status">
+              <button type="button" id="filter-all" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" id="filter-low" data-filter="low" aria-pressed="false">Low stock (2)</button>
+              <button type="button" id="filter-out" data-filter="out" aria-pressed="false">Out of stock (1)</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="stock-table">
+              <thead>
+                <tr>
+                  <th>Medicine</th>
+                  <th>Form</th>
+                  <th>Price (N)</th>
+                  <th>Quantity</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="stock-body"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="stock-empty" hidden>No medicines match this search.</p>
+          <p class="footnote">Low stock is flagged below 5 packs. Packs held for confirmed reservations are not counted as available.</p>
+        </section>
+
+        <section class="panel add-card" aria-labelledby="add-title">
+          <h2 id="add-title">Add a medicine</h2>
+          <form id="add-form" novalidate>
+            <label class="field-label" for="catalogue-input">Medicine from the MediFind catalogue</label>
+            <div class="field">
+              <input id="catalogue-input" type="text" value="Lisinopril 10mg · Tablet" autocomplete="off" spellcheck="false">
+              <ul class="suggest" id="suggest" hidden></ul>
+            </div>
+            <p class="catalogue-meta" id="catalogue-meta">
+              Generic: lisinopril · Brand: Zestril<br>
+              Category: Blood pressure · <strong class="need-rx">Prescription needed</strong>
+            </p>
+
+            <div class="pair">
+              <label>
+                Price (N)
+                <input id="add-price" type="text" inputmode="numeric" value="0" autocomplete="off">
+              </label>
+              <label>
+                Packs
+                <input id="add-packs" type="text" inputmode="numeric" value="0" autocomplete="off">
+              </label>
+            </div>
+            <p class="form-error" id="add-error" role="alert" hidden></p>
+            <button class="btn-add" type="submit">Add to my stock</button>
+          </form>
+          <p class="help">
+            Can’t find a medicine? Ask us to add it to the <button type="button" id="catalogue-request">catalogue</button>. Only catalogue items appear in patient search, so names stay consistent.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="edit-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+      <h2 id="edit-title">Edit medicine</h2>
+      <p id="edit-summary"></p>
+      <div class="pair">
+        <label>
+          Price (N)
+          <input id="edit-price" type="text" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>
+          Quantity
+          <input id="edit-qty" type="text" inputmode="numeric" autocomplete="off">
+        </label>
+      </div>
+      <p class="form-error" id="edit-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn-outline" id="edit-cancel" type="button">Cancel</button>
+        <button class="btn-primary" id="edit-save" type="button">Update on this device</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="request-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="request-title">
+      <h2 id="request-title">Ask for a catalogue medicine</h2>
+      <p>This note stays on this device. It is not sent to MediFind.</p>
+      <label class="stack-label">
+        Medicine name
+        <input id="request-name" type="text" autocomplete="off">
+      </label>
+      <p class="form-error" id="request-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn-outline" id="request-cancel" type="button">Cancel</button>
+        <button class="btn-primary" id="request-keep" type="button">Keep on this device</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="logout-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+      <h2 id="logout-title">Log out</h2>
+      <p>Leave the pharmacy portal on this device? Nothing is sent to a server.</p>
+      <div class="modal-actions">
+        <button class="btn-outline" id="logout-cancel" type="button">Stay</button>
+        <a class="btn-primary" href="register.html">Log out</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="js/stock.js"></script>
+</body>
+</html>
