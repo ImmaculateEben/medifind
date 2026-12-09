@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · MediFind Pharmacy Portal</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-icon">
+          <img src="images/medifind-logo.webp.png" alt="">
+        </span>
+        <span class="brand-copy">
+          <strong>MediFind</strong>
+          <small>Pharmacy portal</small>
+        </span>
+      </a>
+
+      <a class="pharmacy-chip" href="register.html">
+        <strong>GreenCare Pharmacy</strong>
+        <span>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4.6 8.1 6.7 10.2 11.4 5.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          PCN verified · High Level
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Pharmacy portal">
+        <a class="active" href="dashboard.html" aria-current="page">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="reservations.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M3.5 9.5h17M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          Reservations
+          <span class="count" aria-label="4 waiting">4</span>
+        </a>
+        <a href="stock.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 8.5 12 4.5l8 4v9.2a1.5 1.5 0 0 1-.9 1.4L12 21.5 4.9 19.1A1.5 1.5 0 0 1 4 17.7V8.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M12 12.2V21M4.2 8.8 12 12.2l7.8-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          Stock
+        </a>
+        <a href="bulk-import.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M12 16V6M12 6 8.5 9.5M12 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 16.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          Bulk CSV Import
+        </a>
+        <a href="insights.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M7 16.5v-4.2M12 16.5V7.5M17 16.5v-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          Insights
+        </a>
+        <a href="register.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4.5 10.5 12 4.5l7.5 6v8.2a1.2 1.2 0 0 1-1.2 1.2h-4.2v-5.2H9.9v5.2H5.7a1.2 1.2 0 0 1-1.2-1.2v-8.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          Pharmacy profile
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <a class="user-link" href="register.html">
+          <span class="avatar" aria-hidden="true">PA</span>
+          <span>
+            <strong>Pharm. Aondoakaa</strong>
+            <small>Owner</small>
+          </span>
+        </a>
+        <button class="logout" id="logout-btn" type="button" aria-label="Log out">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M10 7V5.8A1.8 1.8 0 0 1 11.8 4h6.4A1.8 1.8 0 0 1 20 5.8v12.4a1.8 1.8 0 0 1-1.8 1.8h-6.4A1.8 1.8 0 0 1 10 18.2V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M13.5 12H4M6.5 9.2 3.7 12l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="nav-backdrop" hidden></div>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting-wrap">
+          <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar">
+            <span class="visually-hidden">Open menu</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="greeting">
+            <h1>Good afternoon, Pharm. Aondoakaa</h1>
+            <p>Saturday, 5 December · GreenCare Pharmacy</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="switch" id="accepting-toggle" type="button" role="switch" aria-checked="true">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span id="accepting-label">Accepting reservations</span>
+          </button>
+          <a class="btn btn-primary" href="stock.html">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Update stock
+          </a>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Today at a glance">
+        <article class="stat stat-alert">
+          <h2>Waiting for your reply</h2>
+          <p class="stat-value">2</p>
+          <p class="stat-note">Oldest: 18 min ago</p>
+        </article>
+        <article class="stat">
+          <h2>Ready for pickup</h2>
+          <p class="stat-value">3</p>
+          <p class="stat-note">Holds end between 2:30 and 4:50 PM</p>
+        </article>
+        <article class="stat">
+          <h2>Collected today</h2>
+          <p class="stat-value">7</p>
+          <p class="stat-note">₦31,400 paid at the counter</p>
+        </article>
+        <article class="stat stat-rate">
+          <h2>Pickup rate · 30 days</h2>
+          <p class="stat-value">84%</p>
+          <p class="stat-note">Goal 80%</p>
+        </article>
+      </section>
+
+      <section class="split" aria-label="Queue and stock">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Needs your reply</h2>
+            <a href="reservations.html">Open queue</a>
+          </div>
+          <p class="panel-lead">Confirm or decline within 30 minutes, or the request is cancelled for the patient.</p>
+
+          <div class="reply">
+            <div class="time-badge" aria-label="12 minutes left">
+              <strong>12</strong>
+              <span>min left</span>
+            </div>
+            <div class="reply-copy">
+              <strong>Amlodipine 5mg × 1</strong>
+              <span>Mama Doose · Prescription attached</span>
+            </div>
+            <a class="btn btn-primary btn-sm" href="reservations.html">Review</a>
+          </div>
+
+          <div class="reply">
+            <div class="time-badge" aria-label="26 minutes left">
+              <strong>26</strong>
+              <span>min left</span>
+            </div>
+            <div class="reply-copy">
+              <strong>Coartem 80/480mg × 2</strong>
+              <span>Terna A. · No prescription needed</span>
+            </div>
+            <a class="btn btn-primary btn-sm" href="reservations.html">Review</a>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Low stock</h2>
+            <span class="panel-meta">Below 5 packs</span>
+          </div>
+          <ul class="stock-list">
+            <li>
+              <span>Amlodipine 5mg</span>
+              <span class="stock-actions">
+                <span class="qty warn">3 left</span>
+                <a href="stock.html">Update</a>
+              </span>
+            </li>
+            <li>
+              <span>Ventolin inhaler 100mcg</span>
+              <span class="stock-actions">
+                <span class="qty warn">2 left</span>
+                <a href="stock.html">Update</a>
+              </span>
+            </li>
+            <li>
+              <span>Insulin glargine 100 IU/ml</span>
+              <span class="stock-actions">
+                <span class="qty out">Out</span>
+                <a href="stock.html">Update</a>
+              </span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="split" aria-label="Waiting patients and unmet demand">
+        <article class="wait-card">
+          <p class="eyebrow">Patients are waiting</p>
+          <h2>You just restocked Augmentin 625mg</h2>
+          <p>9 patients within 5 km asked to be told when it is back. One tap sends each of them an SMS.</p>
+          <button class="btn btn-light" id="notify-btn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.2 1.8H4.8L6 16.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M10 19.2a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span id="notify-label">Notify waiting patients</span>
+          </button>
+        </article>
+
+        <article class="panel demand">
+          <p class="eyebrow">Unmet demand this week</p>
+          <h2>12 people searched for Augmentin 625mg near High Level and found no stock</h2>
+          <p>Also missing nearby: Insulin glargine (8), Ventolin inhaler (5)</p>
+          <a class="btn btn-outline" href="insights.html">See all insights</a>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+  <div class="modal" id="logout-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+      <h2 id="logout-title">Log out</h2>
+      <p>Leave the pharmacy portal on this device? Nothing is sent to a server.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="logout-cancel" type="button">Stay</button>
+        <a class="btn btn-primary" href="register.html">Log out</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
