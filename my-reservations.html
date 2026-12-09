@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My reservations · MediFind</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-page text-ink">
+  <div id="header"></div>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 pb-28 md:pb-12">
+    <h1 class="text-2xl md:text-3xl font-extrabold">My reservations</h1>
+
+    <!-- Phones only: jump to either section -->
+    <div class="md:hidden mt-4 flex gap-2">
+      <a href="#reservations" class="flex-1 h-11 flex items-center justify-center gap-2 rounded-xl bg-white border border-line text-sm font-bold text-brand">
+        <i data-lucide="calendar-check" class="w-4 h-4"></i> Reservations
+      </a>
+      <a href="#alerts" class="flex-1 h-11 flex items-center justify-center gap-2 rounded-xl bg-white border border-line text-sm font-bold text-brand">
+        <i data-lucide="bell" class="w-4 h-4"></i> Stock alerts
+      </a>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-10 md:flex-row md:items-start md:gap-8">
+
+      <!-- Reservations (left on desktop) -->
+      <section id="reservations" class="scroll-mt-20 flex flex-col gap-3 md:flex-1">
+        <!-- js/my-reservations.js puts the Active / Past buttons and the cards here -->
+        <div id="list-tabs" class="flex gap-2"></div>
+        <div id="reservation-list" class="flex flex-col gap-3"></div>
+      </section>
+
+      <!-- Back-in-stock alerts (right on desktop). The Alerts tab links here. -->
+      <section id="alerts" class="scroll-mt-20 flex flex-col gap-3 md:w-96 md:shrink-0">
+        <h2 class="text-xl md:text-2xl font-extrabold">Back-in-stock alerts</h2>
+        <p class="text-sm text-muted leading-relaxed">We send one SMS when any verified pharmacy within 5 km of you restocks the exact medicine.</p>
+
+        <!-- js/my-reservations.js puts the watched medicines here -->
+        <div id="alert-list" class="flex flex-col gap-3"></div>
+
+        <!-- Search for a medicine to watch -->
+        <form id="watch-form" class="bg-white border border-line rounded-2xl p-4 flex flex-col gap-3">
+          <label for="watch-input" class="text-sm font-bold">Add a medicine to watch</label>
+          <input id="watch-input" type="search" placeholder="e.g. Metformin 500mg" class="h-12 px-4 text-base bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-light">
+          <button type="submit" class="h-12 rounded-xl bg-brand-light hover:bg-brand text-white font-bold">Search</button>
+          <div id="watch-results" class="flex flex-col gap-2"></div>
+        </form>
+
+        <!-- Example of the SMS a patient gets -->
+        <div class="bg-mint rounded-2xl p-4 flex flex-col gap-2">
+          <p class="text-xs font-bold tracking-widest text-brand">WHAT THE SMS LOOKS LIKE</p>
+          <p class="bg-white rounded-2xl rounded-bl-sm p-3 text-sm leading-relaxed">MediFind: Augmentin 625mg is now available at Benny Pharmacy, North Bank (4.2 km). Reserve now: mdfd.ng/r/8KQ2</p>
+          <p class="text-sm text-muted">Sent to <span id="sms-phone"></span></p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="tab-bar"></div>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/my-reservations.js"></script>
+</body>
+</html>

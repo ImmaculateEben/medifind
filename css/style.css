@@ -1,0 +1,20 @@
+/* Most styling is done with Tailwind classes in the HTML.
+   This file only has the few things Tailwind (CDN version) does not do for us. */
+
+/* Hide the scrollbar on rows that scroll sideways (like the filter chips),
+   but keep the scrolling. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Inputs use 16px text so phones do not zoom in when you tap them.
+   "body" in front makes this rule stronger than Tailwind's own reset
+   (Tailwind adds its styles after this file, and the later rule would win otherwise). */
+body input,
+body select,
+body textarea {
+  font-size: 16px;
+}

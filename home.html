@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home · MediFind</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-page text-ink">
+  <div id="header"></div>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 pb-28 md:pb-12">
+
+    <!-- Greeting -->
+    <h1 id="greeting" class="text-2xl md:text-3xl font-bold"></h1>
+    <p class="text-muted mt-1">Find the medicines you need from verified pharmacies near you.</p>
+    <p class="flex items-center gap-2 text-sm mt-3">
+      <i data-lucide="map-pin" class="w-4 h-4 text-brand"></i>
+      Near <strong>High Level, Makurdi</strong>
+    </p>
+
+    <!-- Search box. The form sends the text to results.html as ?q=... -->
+    <section class="bg-brand text-white rounded-2xl p-5 md:p-6 mt-5">
+      <h2 class="text-lg md:text-xl font-bold">What medicine do you need?</h2>
+      <p class="text-sm text-white/80 mt-1">Medicine name, brand or local name. Spelling mistakes are fine.</p>
+      <form action="results.html" method="get" class="mt-4 flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <div class="flex items-center gap-2 bg-white rounded-xl px-4 h-12">
+            <i data-lucide="search" class="w-5 h-5 text-muted"></i>
+            <input id="search-input" name="q" type="text" autocomplete="off" placeholder="e.g. Amlodipine 5mg"
+              class="flex-1 min-w-0 outline-none text-ink">
+          </div>
+          <!-- Suggestions appear here while the patient types -->
+          <div id="suggestions" class="hidden absolute left-0 right-0 top-14 bg-white text-ink rounded-xl shadow-lg overflow-hidden z-10"></div>
+        </div>
+        <button type="submit" class="h-12 px-6 rounded-xl bg-white text-brand font-bold">Find medicine</button>
+      </form>
+    </section>
+
+    <!-- Popular searches -->
+    <p class="text-sm text-muted mt-5 mb-2">Popular</p>
+    <div class="flex gap-2 overflow-x-auto no-scrollbar">
+      <a href="results.html?q=Coartem" class="shrink-0 px-4 h-11 flex items-center rounded-full bg-white border border-line text-sm">Coartem</a>
+      <a href="results.html?q=Paracetamol" class="shrink-0 px-4 h-11 flex items-center rounded-full bg-white border border-line text-sm">Paracetamol</a>
+      <a href="results.html?q=Amlodipine" class="shrink-0 px-4 h-11 flex items-center rounded-full bg-white border border-line text-sm">Amlodipine</a>
+      <a href="results.html?q=Ventolin" class="shrink-0 px-4 h-11 flex items-center rounded-full bg-white border border-line text-sm">Ventolin inhaler</a>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mt-8">
+
+      <!-- Left column -->
+      <div class="flex flex-col gap-8">
+        <section id="reservation-section">
+          <h2 class="text-lg font-bold mb-3">Active reservation</h2>
+          <div id="active-reservation"></div>
+        </section>
+
+        <section>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold">Back-in-stock alerts</h2>
+            <a href="my-reservations.html#alerts" class="text-sm text-brand font-semibold underline">Manage</a>
+          </div>
+          <div id="alerts-list" class="flex flex-col gap-3"></div>
+        </section>
+      </div>
+
+      <!-- Right column -->
+      <div class="flex flex-col gap-8">
+        <section id="recent-section">
+          <h2 class="text-lg font-bold mb-3">Recent searches</h2>
+          <div id="recent-list" class="flex flex-col gap-2"></div>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-bold mb-3">Open near you now</h2>
+          <div id="open-list" class="flex flex-col gap-3"></div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="tab-bar"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

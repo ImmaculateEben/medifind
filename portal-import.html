@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import stock · MediFind Pharmacy portal</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-portal text-ink">
+  <div id="portal-sidebar"></div>
+  <div id="portal-top" class="sticky top-0 z-20 md:hidden"></div>
+
+  <main class="md:ml-64 px-4 md:px-8 pt-6 md:pt-8 pb-28 md:pb-12">
+    <div class="max-w-6xl mx-auto">
+
+      <h1 class="text-2xl md:text-3xl font-bold">Import stock from a file</h1>
+      <p class="text-muted mt-1">Upload a CSV file from Excel or Google Sheets. You check every row before anything changes.</p>
+
+      <!-- Upload, Review, Done (js/portal-import.js fills this in) -->
+      <ol id="step-bar" class="mt-6 flex items-center gap-2 md:gap-3"></ol>
+
+      <!-- ========== Step 1: choose a file ========== -->
+      <div id="upload-step" class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+        <section class="lg:col-span-2 bg-white border border-line rounded-2xl p-5">
+          <!-- The real file box is invisible and covers the whole dashed area,
+               so you can click anywhere in it or drop a file on it. -->
+          <div class="relative flex flex-col items-center gap-2 text-center border-2 border-dashed border-emerald-300 bg-emerald-50/50 rounded-2xl px-5 py-10 hover:bg-emerald-50 focus-within:ring-2 focus-within:ring-brand-light">
+            <span class="w-14 h-14 rounded-full bg-mint text-brand flex items-center justify-center"><i data-lucide="file-spreadsheet" class="w-7 h-7"></i></span>
+            <span class="font-bold text-lg">Choose a CSV file</span>
+            <span class="text-sm text-muted">or drop it here · .csv only</span>
+            <input id="file-input" type="file" accept=".csv,text/csv" aria-label="Choose a CSV file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+          </div>
+          <p id="upload-error" role="alert" class="hidden mt-4 bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-sm"></p>
+        </section>
+
+        <!-- How the file should look -->
+        <aside class="bg-white border border-line rounded-2xl p-5">
+          <h2 class="font-bold">How the file should look</h2>
+          <p class="mt-2 text-sm text-muted">Three columns, in this order:</p>
+          <pre class="mt-3 bg-portal border border-line rounded-xl p-3 text-sm overflow-x-auto">medicine name,price,packs
+Augmentin 625mg,9500,12
+Paracetamol 500mg,600,80</pre>
+          <p class="mt-3 text-sm leading-relaxed">Write each medicine name as it is in the MediFind catalogue. Write prices without ₦ or commas (9500, not ₦9,500).</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">In Excel: File → Save As → CSV.</p>
+          <a href="files/sample-stock.csv" download class="mt-4 h-12 px-4 rounded-xl border border-line text-brand font-bold flex items-center justify-center gap-2 hover:border-brand-light">
+            <i data-lucide="download" class="w-5 h-5"></i> Download example file
+          </a>
+        </aside>
+      </div>
+
+      <!-- ========== Step 2: check the rows ========== -->
+      <section id="review-step" class="hidden mt-6 bg-white border border-line rounded-2xl p-5 flex flex-col gap-4">
+        <div>
+          <h2 class="text-lg font-bold">Check your file</h2>
+          <p id="review-summary" class="text-muted mt-1"></p>
+        </div>
+
+        <!-- On phones the Line, Price and Packs columns are hidden,
+             and the price and packs are shown under the medicine name instead. -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="text-xs font-bold tracking-wider text-muted">
+              <tr class="border-b border-line">
+                <th class="hidden md:table-cell py-2 pr-3 w-14">LINE</th>
+                <th class="py-2 pr-3">MEDICINE</th>
+                <th class="hidden md:table-cell py-2 pr-3">PRICE</th>
+                <th class="hidden md:table-cell py-2 pr-3">PACKS</th>
+                <th class="py-2">WHAT WILL HAPPEN</th>
+              </tr>
+            </thead>
+            <tbody id="review-rows"></tbody>
+          </table>
+        </div>
+
+        <p class="text-sm text-muted">Medicines that are not in the file stay as they are. Rows with a problem are skipped: fix them in your file and upload it again. A medicine that is not in the catalogue? <a href="portal-stock.html#request-form" class="font-semibold text-brand-light underline">Ask the MediFind team to add it</a>.</p>
+
+        <div class="flex flex-col md:flex-row gap-3">
+          <button id="import-button" type="button" class="h-12 px-6 rounded-xl bg-brand-light hover:bg-brand text-white font-bold disabled:bg-gray-300 disabled:text-gray-600"></button>
+          <button type="button" class="choose-again h-12 px-6 rounded-xl bg-white border border-gray-300 font-semibold">Choose a different file</button>
+        </div>
+      </section>
+
+      <!-- ========== Step 3: done ========== -->
+      <section id="done-step" class="hidden mt-6 flex flex-col gap-4">
+        <div class="bg-white border border-line rounded-2xl p-6 flex flex-col items-center text-center gap-2">
+          <span class="w-14 h-14 rounded-full bg-green-50 text-green-700 flex items-center justify-center"><i data-lucide="circle-check" class="w-8 h-8"></i></span>
+          <h2 id="done-title" class="text-xl font-bold"></h2>
+          <p class="text-muted">Patients see the new stock now.</p>
+        </div>
+
+        <!-- "Patients are waiting" notices (js/portal-waiting.js) -->
+        <div id="waiting-notices" class="flex flex-col gap-3 empty:hidden"></div>
+
+        <div class="flex flex-col md:flex-row gap-3">
+          <a href="portal-stock.html" class="h-12 px-6 rounded-xl bg-brand-light hover:bg-brand text-white font-bold flex items-center justify-center">Go to stock</a>
+          <button type="button" class="choose-again h-12 px-6 rounded-xl bg-white border border-gray-300 font-semibold">Import another file</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="portal-tab-bar"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/portal-layout.js"></script>
+  <script src="js/portal-waiting.js"></script>
+  <script src="js/portal-import.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search results · MediFind</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-page text-ink">
+  <div id="header"></div>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 pb-28 md:pb-12">
+
+    <!-- Search bar (sends ?q=... back to this same page) -->
+    <form action="results.html" method="get" class="bg-brand rounded-2xl p-3 flex flex-col md:flex-row gap-3">
+      <div class="md:flex-1 flex items-center gap-2 bg-white rounded-xl px-4 h-12">
+        <i data-lucide="search" class="w-5 h-5 text-muted"></i>
+        <input id="search-input" name="q" type="text" placeholder="Search for a medicine" class="flex-1 min-w-0 outline-none">
+      </div>
+      <div class="flex items-center justify-between gap-3 text-white px-2">
+        <span class="flex items-center gap-2 font-semibold"><i data-lucide="map-pin" class="w-4 h-4"></i>High Level, Makurdi</span>
+        <button type="submit" class="h-12 px-5 rounded-xl bg-white text-brand font-bold">Search</button>
+      </div>
+    </form>
+
+    <!-- Everything below is filled in by js/results.js -->
+    <div id="results-page" class="mt-6"></div>
+
+  </main>
+
+  <div id="tab-bar"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

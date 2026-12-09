@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine catalogue · MediFind Admin</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-portal text-ink">
+  <div id="admin-sidebar"></div>
+  <div id="admin-top" class="sticky top-0 z-20 md:hidden"></div>
+
+  <main class="md:ml-64 px-4 md:px-8 pt-6 md:pt-8 pb-12">
+    <div class="max-w-6xl mx-auto">
+
+      <h1 class="text-2xl md:text-3xl font-bold">Medicine catalogue</h1>
+      <p class="text-muted mt-1">One shared list, so every pharmacy names the same medicine the same way. <span id="catalogue-count"></span></p>
+
+      <!-- Green message after adding or declining -->
+      <p id="message" role="status" class="hidden mt-4 bg-green-50 text-green-900 font-semibold rounded-xl px-4 py-3"></p>
+
+      <!-- Phones: requests, catalogue, add form (one under the other).
+           Wide screens: the catalogue on the left; add form and requests on the right.
+           grid-rows-[auto_1fr]: the first row is as tall as the add form, the second takes the rest. -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 xl:grid-rows-[auto_1fr] gap-6 mt-6 items-start">
+
+        <!-- ========== The catalogue ========== -->
+        <section class="xl:col-span-2 xl:row-span-2 bg-white border border-line rounded-2xl p-4 md:p-5 flex flex-col gap-4">
+          <label class="flex items-center gap-2 h-12 px-4 bg-white border border-gray-300 rounded-xl focus-within:ring-2 focus-within:ring-brand-light">
+            <i data-lucide="search" class="w-5 h-5 text-muted"></i>
+            <span class="sr-only">Search the catalogue</span>
+            <input id="search-input" type="search" placeholder="Search name, generic, brand or local name" class="flex-1 min-w-0 text-base bg-transparent outline-none">
+          </label>
+
+          <!-- Category buttons (js/admin-catalogue.js fills these in) -->
+          <div id="category-chips" role="group" aria-label="Category" class="flex gap-2 overflow-x-auto no-scrollbar md:flex-wrap"></div>
+
+          <!-- Computers: a table -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="text-xs font-bold tracking-wider text-muted">
+                <tr class="border-b border-line">
+                  <th class="py-2 pr-3">MEDICINE</th>
+                  <th class="py-2 pr-3">BRANDS</th>
+                  <th class="py-2 pr-3">FORM</th>
+                  <th class="py-2 pr-3">RX</th>
+                  <th class="py-2">CATEGORY</th>
+                </tr>
+              </thead>
+              <tbody id="catalogue-table"></tbody>
+            </table>
+          </div>
+
+          <!-- Phones: one card for each medicine -->
+          <div id="catalogue-cards" class="md:hidden flex flex-col gap-3"></div>
+
+          <p id="no-results" class="hidden py-6 text-center text-muted"></p>
+        </section>
+
+        <!-- ========== Add a medicine ========== -->
+        <section id="add-section" class="bg-white border border-line rounded-2xl p-5 scroll-mt-36 md:scroll-mt-8">
+          <h2 class="text-lg font-bold">Add a medicine</h2>
+
+          <!-- Shown when the form was filled from a pharmacy's request -->
+          <div id="request-banner" class="hidden mt-3 bg-mint rounded-xl p-3 text-sm"></div>
+
+          <form id="add-form" class="mt-4 flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5 text-sm font-semibold">
+              Name patients see
+              <input id="add-name" type="text" placeholder="e.g. Losartan 50mg" class="h-12 px-4 text-base font-normal bg-white border border-gray-300 rounded-xl">
+            </label>
+            <label class="flex flex-col gap-1.5 text-sm font-semibold">
+              Generic name
+              <input id="add-generic" type="text" placeholder="e.g. losartan" class="h-12 px-4 text-base font-normal bg-white border border-gray-300 rounded-xl">
+            </label>
+            <label class="flex flex-col gap-1.5 text-sm font-semibold">
+              Brand names
+              <input id="add-brand" type="text" placeholder="e.g. Cozaar, Losacar" class="h-12 px-4 text-base font-normal bg-white border border-gray-300 rounded-xl">
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1.5 text-sm font-semibold">
+                Form
+                <select id="add-form-type" class="h-12 px-3 text-base font-normal bg-white border border-gray-300 rounded-xl">
+                  <option>Tablet</option>
+                  <option>Capsule</option>
+                  <option>Syrup</option>
+                  <option>Injection</option>
+                  <option>Inhaler</option>
+                  <option>Pen</option>
+                  <option>Cream</option>
+                  <option>Drops</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5 text-sm font-semibold">
+                Pack
+                <input id="add-pack" type="text" placeholder="pack of 28" class="h-12 px-3 w-full min-w-0 text-base font-normal bg-white border border-gray-300 rounded-xl">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1.5 text-sm font-semibold">
+              Category
+              <!-- js/admin-catalogue.js puts the categories in here -->
+              <select id="add-category" class="h-12 px-3 text-base font-normal bg-white border border-gray-300 rounded-xl"></select>
+            </label>
+            <label class="flex items-center gap-3 min-h-11 text-sm font-semibold">
+              <input id="add-rx" type="checkbox" checked class="w-5 h-5 shrink-0 accent-orange-700">
+              Prescription required (patients must upload one)
+            </label>
+            <label class="flex flex-col gap-1.5 text-sm font-semibold">
+              Also searched as
+              <span class="font-normal text-muted">Common misspellings and local names, separated by commas</span>
+              <input id="add-also" type="text" placeholder="e.g. losatan, cozar" class="h-12 px-4 text-base font-normal bg-white border border-gray-300 rounded-xl">
+            </label>
+
+            <p id="add-error" role="alert" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-sm"></p>
+
+            <button type="submit" class="h-12 rounded-xl bg-brand-light hover:bg-brand text-white font-bold">Add to catalogue</button>
+          </form>
+        </section>
+
+        <!-- ========== Requests from pharmacies ==========
+             order-first: on phones this comes first, because it is what the menu count points to. -->
+        <section class="order-first xl:order-none bg-white border border-line rounded-2xl p-5">
+          <h2 id="requests-title" class="text-lg font-bold"></h2>
+          <p class="mt-1 text-sm text-muted">Medicines pharmacies asked us to add from their Stock page.</p>
+          <div id="requests-list" class="mt-2"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin-layout.js"></script>
+  <script src="js/admin-catalogue.js"></script>
+</body>
+</html>

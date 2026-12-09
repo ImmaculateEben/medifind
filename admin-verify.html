@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Licence verification · MediFind Admin</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-portal text-ink">
+  <div id="admin-sidebar"></div>
+  <div id="admin-top" class="sticky top-0 z-20 md:hidden"></div>
+
+  <main class="md:ml-64 px-4 md:px-8 pt-6 md:pt-8 pb-12">
+    <div class="max-w-6xl mx-auto">
+
+      <h1 class="text-2xl md:text-3xl font-bold">Licence verification</h1>
+      <p id="summary" class="text-muted mt-1"></p>
+
+      <!-- Green message after a decision -->
+      <p id="message" class="hidden mt-4 bg-green-50 text-green-900 font-semibold rounded-xl px-4 py-3"></p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 mt-6 items-start">
+        <!-- Applications: waiting first, then the ones already decided -->
+        <div class="flex flex-col gap-3">
+          <h2 class="font-bold">Waiting for a check</h2>
+          <div id="waiting-list" class="flex flex-col gap-3"></div>
+          <h2 class="font-bold mt-4">Decided</h2>
+          <div id="decided-list" class="flex flex-col gap-3"></div>
+        </div>
+
+        <!-- The application that is open -->
+        <div id="detail" class="lg:col-span-2 scroll-mt-36"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin-layout.js"></script>
+  <script src="js/admin-verify.js"></script>
+</body>
+</html>

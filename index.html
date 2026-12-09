@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find your medicine fast · MediFind</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-page text-ink">
+
+  <!-- Header for visitors who are not logged in -->
+  <header class="bg-white border-b border-line sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="images/logo.png" alt="" class="w-8 h-8">
+        <span class="text-xl font-bold text-brand">MediFind</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm">
+        <a href="index.html" class="text-brand font-semibold">Home</a>
+        <a href="results.html" class="text-muted hover:text-ink">Find medicine</a>
+        <a href="#how" class="text-muted hover:text-ink">How it works</a>
+        <a href="pharmacy-signup.html" class="text-muted hover:text-ink">For pharmacies</a>
+      </nav>
+      <div class="flex items-center gap-1 md:gap-3">
+        <a href="login.html" class="h-11 px-3 md:px-5 flex items-center rounded-full font-bold text-brand md:border-2 md:border-brand">Log in</a>
+        <a href="signup.html" class="h-11 px-4 md:px-5 flex items-center rounded-full bg-brand text-white font-bold">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero: headline, search box, popular medicines and a sample result -->
+    <section class="bg-mint">
+      <div class="max-w-6xl mx-auto px-4 py-6 md:py-14 flex flex-col gap-6 md:flex-row md:items-center md:gap-12">
+
+        <!-- Text and search (first on phones, right side on desktop) -->
+        <div class="flex flex-col gap-4 md:flex-1">
+          <span class="self-start flex items-center gap-2 bg-white border border-line rounded-full px-3 py-1.5 text-sm font-semibold text-brand">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Only licence-verified pharmacies, all over Nigeria
+          </span>
+
+          <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+            Find your medicine fast.<br>
+            <span class="text-brand-light">Reserve it at a trusted pharmacy near you.</span>
+          </h1>
+
+          <p class="text-muted leading-relaxed md:text-lg">
+            Search. Reserve. Pick up. See which verified pharmacies have your medicine in stock right now,
+            compare prices, and hold it for 3 hours. No more pharmacy-to-pharmacy wahala.
+          </p>
+
+          <!-- The search box sends the patient to results.html?q=... -->
+          <form action="results.html" method="get" class="bg-brand rounded-2xl p-3 flex flex-col gap-2 lg:flex-row lg:items-center">
+            <label class="flex items-center gap-3 bg-white rounded-xl px-4 h-12 lg:flex-1">
+              <i data-lucide="search" class="w-5 h-5 text-brand-light"></i>
+              <span class="sr-only">Medicine name</span>
+              <input type="search" name="q" required placeholder="Medicine name, brand or local name" class="flex-1 min-w-0 text-base bg-transparent outline-none">
+            </label>
+            <p class="flex items-center gap-2 h-11 px-1 text-white font-semibold whitespace-nowrap">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+              Near you
+            </p>
+            <button type="submit" class="h-12 px-6 rounded-xl bg-white text-brand font-extrabold whitespace-nowrap">Search medicines</button>
+          </form>
+
+          <!-- Popular medicines: scroll sideways on phones, wrap on desktop -->
+          <div class="flex flex-col gap-2 md:flex-row md:items-center">
+            <span class="text-sm font-semibold text-muted">Popular</span>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap">
+              <a href="results.html?q=Coartem+80/480mg" class="shrink-0 h-11 px-4 flex items-center rounded-full bg-white border border-line text-sm whitespace-nowrap">Coartem 80/480mg</a>
+              <a href="results.html?q=Amlodipine+5mg" class="shrink-0 h-11 px-4 flex items-center rounded-full bg-white border border-line text-sm whitespace-nowrap">Amlodipine 5mg</a>
+              <a href="results.html?q=Paracetamol+500mg" class="shrink-0 h-11 px-4 flex items-center rounded-full bg-white border border-line text-sm whitespace-nowrap">Paracetamol 500mg</a>
+              <a href="results.html?q=Ventolin+inhaler" class="shrink-0 h-11 px-4 flex items-center rounded-full bg-white border border-line text-sm whitespace-nowrap">Ventolin inhaler</a>
+            </div>
+          </div>
+
+          <!-- Sample search result. js/index.js fills this in from data.js -->
+          <div id="sample-results" class="bg-white border border-line rounded-2xl p-4 flex flex-col gap-3 shadow-sm"></div>
+        </div>
+
+        <!-- Pharmacist photo (below the search on phones, left side on desktop) -->
+        <div class="relative flex flex-col gap-3 md:order-first md:w-72 lg:w-96 md:shrink-0">
+          <img src="images/hero-pharmacist.jpg" alt="A smiling pharmacist in a white coat in front of pharmacy shelves" class="w-full aspect-square md:aspect-[4/5] object-cover object-top rounded-3xl">
+          <div class="flex items-center gap-3 bg-white border border-line rounded-2xl px-4 py-3 md:absolute md:left-4 md:bottom-5 md:border-0 md:shadow-lg">
+            <i data-lucide="shield-check" class="w-6 h-6 text-brand-light shrink-0"></i>
+            <div>
+              <p class="font-bold text-sm">PCN-licence verified</p>
+              <p class="text-sm text-muted">Every pharmacy is checked by our team</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="scroll-mt-16 max-w-6xl mx-auto px-4 py-10 md:py-16">
+      <p class="text-sm font-bold text-brand-light tracking-widest">HOW IT WORKS</p>
+      <h2 class="mt-2 text-xl md:text-3xl font-extrabold">Three steps from search to pickup</h2>
+      <p class="mt-2 text-muted leading-relaxed max-w-2xl">
+        Built for when you are stressed, or searching for a sick relative.
+        Find it in under 3 minutes, even on a low-end phone.
+      </p>
+
+      <div class="mt-6 grid gap-3 md:grid-cols-3 md:gap-5">
+        <div class="bg-white border border-line rounded-2xl p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-xl bg-mint text-brand flex items-center justify-center"><i data-lucide="search" class="w-5 h-5"></i></span>
+            <span class="text-sm font-bold text-muted">01</span>
+          </div>
+          <h3 class="text-lg font-bold">Search for your medicine</h3>
+          <p class="text-sm text-muted leading-relaxed">Type a generic name, brand or local name. Spelling mistakes are fine; we suggest the right medicine as you type.</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-xl bg-mint text-brand flex items-center justify-center"><i data-lucide="map-pin" class="w-5 h-5"></i></span>
+            <span class="text-sm font-bold text-muted">02</span>
+          </div>
+          <h3 class="text-lg font-bold">Compare nearby pharmacies</h3>
+          <p class="text-sm text-muted leading-relaxed">See who has it in stock, how far they are, whether they are open now, and the price, on a list or a map.</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-xl bg-mint text-brand flex items-center justify-center"><i data-lucide="calendar" class="w-5 h-5"></i></span>
+            <span class="text-sm font-bold text-muted">03</span>
+          </div>
+          <h3 class="text-lg font-bold">Reserve and pick up</h3>
+          <p class="text-sm text-muted leading-relaxed">Reserve in one tap. Show your code at the counter within 3 hours and pay there. Upload a prescription if the medicine needs one.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why MediFind -->
+    <section class="bg-mint">
+      <div class="max-w-6xl mx-auto px-4 py-10 md:py-16 flex flex-col gap-6 md:flex-row md:gap-12">
+
+        <div class="flex flex-col gap-3 md:w-80 md:shrink-0">
+          <p class="text-sm font-bold text-brand-light tracking-widest">WHY MEDIFIND</p>
+          <h2 class="text-xl md:text-3xl font-extrabold">Less searching. More certainty.</h2>
+          <p class="text-muted leading-relaxed">Live stock from verified pharmacies, honest prices, and a held pack waiting for you when you arrive. You pay at the counter.</p>
+          <a href="results.html" class="h-12 px-6 flex items-center justify-center gap-2 rounded-xl bg-brand text-white font-bold md:self-start">
+            Find medicine <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+          <div class="flex gap-3 items-start bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
+            <i data-lucide="triangle-alert" class="w-5 h-5 shrink-0"></i>
+            <p><strong>We never suggest substitutes.</strong> Do not switch medicines without pharmacist approval.</p>
+          </div>
+        </div>
+
+        <div class="grid gap-3 md:grid-cols-2 md:gap-4 md:flex-1">
+          <div class="bg-white border border-line rounded-2xl p-4 md:p-5 flex gap-4 items-start md:flex-col md:gap-2">
+            <span class="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></span>
+            <div>
+              <h3 class="font-bold">Real-time availability</h3>
+              <p class="mt-1 text-sm text-muted leading-relaxed">Pharmacies update stock themselves, so you see who has it before leaving home.</p>
+            </div>
+          </div>
+          <div class="bg-white border border-line rounded-2xl p-4 md:p-5 flex gap-4 items-start md:flex-col md:gap-2">
+            <span class="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center shrink-0"><i data-lucide="banknote" class="w-5 h-5"></i></span>
+            <div>
+              <h3 class="font-bold">Transparent pricing</h3>
+              <p class="mt-1 text-sm text-muted leading-relaxed">Compare the price of the exact same medicine across pharmacies near you.</p>
+            </div>
+          </div>
+          <div class="bg-white border border-line rounded-2xl p-4 md:p-5 flex gap-4 items-start md:flex-col md:gap-2">
+            <span class="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center shrink-0"><i data-lucide="calendar-check" class="w-5 h-5"></i></span>
+            <div>
+              <h3 class="font-bold">3-hour reservation hold</h3>
+              <p class="mt-1 text-sm text-muted leading-relaxed">Once a pharmacist confirms, your pack is set aside for 3 hours with a pickup code.</p>
+            </div>
+          </div>
+          <div class="bg-white border border-line rounded-2xl p-4 md:p-5 flex gap-4 items-start md:flex-col md:gap-2">
+            <span class="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center shrink-0"><i data-lucide="bell" class="w-5 h-5"></i></span>
+            <div>
+              <h3 class="font-bold">Back-in-stock alerts</h3>
+              <p class="mt-1 text-sm text-muted leading-relaxed">Not available anywhere? Get an SMS the moment a pharmacy within 5 km restocks it.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Browse by need -->
+    <section class="max-w-6xl mx-auto px-4 py-10 md:py-16">
+      <p class="text-sm font-bold text-brand-light tracking-widest">BROWSE BY NEED</p>
+      <h2 class="mt-2 text-xl md:text-3xl font-extrabold">Find the right pharmacy for every need</h2>
+
+      <div class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4 md:gap-4">
+        <a href="results.html?q=Paracetamol" class="flex items-center gap-3 bg-white border border-line rounded-2xl p-4 hover:border-brand-light">
+          <span class="w-11 h-11 rounded-full bg-mint text-brand flex items-center justify-center shrink-0"><i data-lucide="thermometer" class="w-5 h-5"></i></span>
+          <span class="flex-1">
+            <span class="block font-bold">Pain &amp; fever</span>
+            <span class="block text-sm text-muted">Paracetamol in stock nearby</span>
+          </span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-brand-light"></i>
+        </a>
+        <a href="results.html?q=Coartem" class="flex items-center gap-3 bg-white border border-line rounded-2xl p-4 hover:border-brand-light">
+          <span class="w-11 h-11 rounded-full bg-mint text-brand flex items-center justify-center shrink-0"><i data-lucide="pill" class="w-5 h-5"></i></span>
+          <span class="flex-1">
+            <span class="block font-bold">Malaria treatment</span>
+            <span class="block text-sm text-muted">Antimalarials in stock nearby</span>
+          </span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-brand-light"></i>
+        </a>
+        <a href="results.html?q=Amlodipine" class="flex items-center gap-3 bg-white border border-line rounded-2xl p-4 hover:border-brand-light">
+          <span class="w-11 h-11 rounded-full bg-mint text-brand flex items-center justify-center shrink-0"><i data-lucide="heart-pulse" class="w-5 h-5"></i></span>
+          <span class="flex-1">
+            <span class="block font-bold">Blood pressure &amp; diabetes</span>
+            <span class="block text-sm text-muted">Monthly refills, held for you</span>
+          </span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-brand-light"></i>
+        </a>
+        <a href="results.html?q=Ventolin" class="flex items-center gap-3 bg-white border border-line rounded-2xl p-4 hover:border-brand-light">
+          <span class="w-11 h-11 rounded-full bg-mint text-brand flex items-center justify-center shrink-0"><i data-lucide="wind" class="w-5 h-5"></i></span>
+          <span class="flex-1">
+            <span class="block font-bold">Asthma</span>
+            <span class="block text-sm text-muted">Inhalers in stock nearby</span>
+          </span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-brand-light"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Every verified badge is earned -->
+    <section class="max-w-6xl mx-auto px-4 pb-10 md:pb-16">
+      <div class="bg-brand text-white rounded-3xl p-6 md:p-11 flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
+        <div class="flex flex-col gap-3 md:flex-1">
+          <i data-lucide="shield-check" class="w-10 h-10"></i>
+          <h2 class="text-xl md:text-3xl font-extrabold">Every verified badge is earned</h2>
+          <p class="text-white/80 leading-relaxed">No pharmacy is verified automatically. Our admin team checks each one by hand before it appears in search.</p>
+        </div>
+        <ul class="flex flex-col gap-2 md:flex-1 md:gap-3">
+          <li class="flex items-center gap-3 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm font-semibold">
+            <i data-lucide="check" class="w-5 h-5 shrink-0 text-emerald-200"></i> PCN licence number and certificate checked
+          </li>
+          <li class="flex items-center gap-3 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm font-semibold">
+            <i data-lucide="check" class="w-5 h-5 shrink-0 text-emerald-200"></i> Premises address confirmed
+          </li>
+          <li class="flex items-center gap-3 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm font-semibold">
+            <i data-lucide="check" class="w-5 h-5 shrink-0 text-emerald-200"></i> Opening hours and phone on file
+          </li>
+          <li class="flex items-center gap-3 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm font-semibold">
+            <i data-lucide="check" class="w-5 h-5 shrink-0 text-emerald-200"></i> Flagged after 3 no-stock declines
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Our targets for the first three months -->
+    <section class="bg-mint">
+      <div class="max-w-6xl mx-auto px-4 py-10 md:py-16 md:text-center">
+        <h2 class="text-xl md:text-3xl font-extrabold">Connecting patients across Nigeria to trusted pharmacies</h2>
+        <p class="mt-2 text-sm md:text-base text-muted">What we are building towards in our first three months</p>
+
+        <div class="mt-6 grid gap-3 md:grid-cols-3 md:gap-5">
+          <div class="bg-white border border-line rounded-2xl p-4 md:p-7 flex items-center gap-4 md:flex-col md:gap-1">
+            <p class="w-28 shrink-0 md:w-auto text-2xl md:text-4xl font-extrabold text-brand-light">20–30</p>
+            <div>
+              <p class="font-bold">Verified pharmacies</p>
+              <p class="text-sm text-muted">Licence-checked and live at launch</p>
+            </div>
+          </div>
+          <div class="bg-white border border-line rounded-2xl p-4 md:p-7 flex items-center gap-4 md:flex-col md:gap-1">
+            <p class="w-28 shrink-0 md:w-auto text-2xl md:text-4xl font-extrabold text-brand-light">3 hrs</p>
+            <div>
+              <p class="font-bold">Reservation hold</p>
+              <p class="text-sm text-muted">Time to pick up after confirmation</p>
+            </div>
+          </div>
+          <div class="bg-white border border-line rounded-2xl p-4 md:p-7 flex items-center gap-4 md:flex-col md:gap-1">
+            <p class="w-28 shrink-0 md:w-auto text-2xl md:text-4xl font-extrabold text-brand-light">&lt; 3 min</p>
+            <div>
+              <p class="font-bold">Search to reservation</p>
+              <p class="text-sm text-muted">Even on a low-end Android phone</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action for patients and pharmacies -->
+    <section class="bg-brand text-white">
+      <div class="max-w-6xl mx-auto px-4 py-10 md:py-16 flex flex-col gap-3 md:items-center md:text-center">
+        <h2 class="text-2xl md:text-4xl font-extrabold">Need a medicine, or run a pharmacy?</h2>
+        <p class="text-white/80 leading-relaxed md:text-lg">Patients search free. Pharmacies list stock free and meet patients who are ready to buy.</p>
+        <div class="mt-2 flex flex-col gap-3 md:flex-row">
+          <a href="results.html" class="h-12 px-8 flex items-center justify-center rounded-full bg-white text-brand font-extrabold">Find medicine</a>
+          <a href="pharmacy-signup.html" class="h-12 px-8 flex items-center justify-center rounded-full border-2 border-white font-extrabold">Register your pharmacy</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-4 pt-10 pb-8">
+    <div class="flex flex-col gap-6 md:flex-row md:justify-between md:gap-10">
+      <div class="md:max-w-sm">
+        <div class="flex items-center gap-2">
+          <img src="images/logo.png" alt="" class="w-9 h-9">
+          <span class="text-xl font-bold text-brand">MediFind</span>
+        </div>
+        <p class="mt-2 text-sm text-muted leading-relaxed">Find medicines, compare prices at verified pharmacies across Nigeria, and reserve for pickup. Pay at the pharmacy.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 text-sm md:flex md:gap-14">
+        <div class="flex flex-col">
+          <p class="font-bold py-1">Company</p>
+          <a href="#how" class="py-3 md:py-1.5 text-muted hover:text-ink">How it works</a>
+          <a href="results.html" class="py-3 md:py-1.5 text-muted hover:text-ink">Find medicine</a>
+          <a href="signup.html" class="py-3 md:py-1.5 text-muted hover:text-ink">Sign up</a>
+        </div>
+        <div class="flex flex-col">
+          <p class="font-bold py-1">Legal &amp; partners</p>
+          <a href="pharmacy-signup.html" class="py-3 md:py-1.5 text-muted hover:text-ink">For pharmacies</a>
+          <!-- Make these links when the Privacy and Terms pages are written -->
+          <p class="py-3 md:py-1.5 text-muted">Privacy policy <span class="text-xs">(coming soon)</span></p>
+          <p class="py-3 md:py-1.5 text-muted">Terms <span class="text-xs">(coming soon)</span></p>
+        </div>
+        <div class="flex flex-col">
+          <p class="font-bold py-1">Contact</p>
+          <p class="py-1.5 text-muted">[SUPPORT EMAIL]</p>
+          <p class="py-1.5 text-muted">[SUPPORT PHONE]</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-8 pt-4 border-t border-line text-sm text-muted">© 2026 MediFind · Built by Group 3, TechCrush Cohort 9</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

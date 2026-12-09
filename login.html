@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in · MediFind</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-page text-ink">
+
+  <!-- Simple header: logo, and a link to sign up instead -->
+  <header class="bg-white border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="images/logo.png" alt="" class="w-8 h-8">
+        <span class="text-xl font-bold text-brand">MediFind</span>
+      </a>
+      <p class="text-sm">
+        <span class="hidden md:inline text-muted">New to MediFind?</span>
+        <a href="signup.html" class="inline-flex items-center h-11 px-2 font-bold text-brand-light">Sign up</a>
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-5 pb-12 md:pt-10 flex flex-col gap-6 md:flex-row md:items-start md:gap-12">
+
+    <!-- Team photo and welcome line (on top on phones, left side on desktop) -->
+    <div class="flex flex-col gap-3 md:flex-1 md:gap-6">
+      <img src="images/team-photo.jpg" alt="Four smiling young people in green MediFind T-shirts walking together outdoors" class="w-full aspect-[2/1] md:aspect-[3/2] object-cover rounded-2xl">
+      <div>
+        <h2 class="text-lg md:text-3xl font-bold">Your medicine, found <span class="text-brand-light">and held for you.</span></h2>
+        <p class="mt-1 text-sm md:text-lg text-muted leading-relaxed">Join patients and pharmacies across Nigeria who are ending pharmacy-to-pharmacy wahala.</p>
+      </div>
+    </div>
+
+    <!-- Log-in form. js/auth.js checks it. -->
+    <section class="md:flex-1 md:max-w-lg">
+      <h1 class="text-2xl md:text-3xl font-bold">Welcome back</h1>
+      <p class="mt-2 text-muted">Log in to see your reservations and alerts.</p>
+
+      <form id="login-form" class="mt-5 flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5 text-sm font-semibold">
+          Phone number or email
+          <input id="phone-or-email" type="text" autocomplete="username" class="h-12 px-4 text-base font-normal bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-light">
+        </label>
+
+        <label class="flex flex-col gap-1.5 text-sm font-semibold">
+          Password
+          <input id="password" type="password" autocomplete="current-password" class="h-12 px-4 text-base font-normal bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-light">
+        </label>
+
+        <!-- Error message, hidden until something is wrong -->
+        <p id="form-error" role="alert" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-sm"></p>
+
+        <button type="submit" class="h-12 rounded-xl bg-brand-light hover:bg-brand text-white text-lg font-bold">Log in</button>
+      </form>
+
+      <p class="mt-4 text-sm text-center text-muted">
+        New to MediFind?
+        <a href="signup.html" class="inline-flex items-center h-11 px-1 font-bold text-brand-light">Create an account</a>
+      </p>
+      <a href="portal-dashboard.html" class="h-11 flex items-center justify-center text-sm font-semibold text-brand-light">Pharmacy staff? Log in to the portal</a>
+      <a href="admin-verify.html" class="h-11 flex items-center justify-center text-sm font-semibold text-muted">MediFind team? Admin sign-in</a>
+    </section>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

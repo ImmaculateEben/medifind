@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights · MediFind Pharmacy portal</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-portal text-ink">
+  <div id="portal-sidebar"></div>
+  <div id="portal-top" class="sticky top-0 z-20 md:hidden"></div>
+
+  <main class="md:ml-64 px-4 md:px-8 pt-6 md:pt-8 pb-28 md:pb-12">
+    <div class="max-w-6xl mx-auto">
+
+      <h1 class="text-2xl md:text-3xl font-bold">Insights</h1>
+      <p id="intro" class="text-muted mt-1"></p>
+
+      <!-- Four number tiles (js/portal-insights.js fills in the numbers) -->
+      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        <div class="bg-white border border-line rounded-2xl p-4 md:p-5">
+          <p class="text-sm font-semibold text-muted">Searches</p>
+          <p id="total-searches" class="mt-1 text-3xl font-bold"></p>
+          <p class="mt-1 text-sm text-muted">this week</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-4 md:p-5">
+          <p class="text-sm font-semibold text-muted">Found no stock</p>
+          <p id="total-not-found" class="mt-1 text-3xl font-bold"></p>
+          <p class="mt-1 text-sm text-muted">searches with no pharmacy nearby</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-4 md:p-5">
+          <p class="text-sm font-semibold text-muted">Patients waiting</p>
+          <p id="total-waiting" class="mt-1 text-3xl font-bold"></p>
+          <p class="mt-1 text-sm text-muted">asked for an SMS when it is back</p>
+        </div>
+        <div class="bg-white border border-line rounded-2xl p-4 md:p-5">
+          <p class="text-sm font-semibold text-muted">Pickup rate</p>
+          <p id="pickup-rate" class="mt-1 text-3xl font-bold"></p>
+          <!-- A bar showing the pickup rate, with a line where the goal is -->
+          <div class="relative mt-3 h-2 bg-portal rounded">
+            <div id="pickup-bar" class="h-2 bg-brand-light rounded"></div>
+            <div id="goal-line" class="absolute -top-1 w-0.5 h-4 bg-ink"></div>
+          </div>
+          <p id="pickup-note" class="mt-2 text-sm"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+        <!-- Unmet demand: what patients could not find -->
+        <section class="bg-white border border-line rounded-2xl p-5">
+          <h2 class="text-lg font-bold">Unmet demand</h2>
+          <p class="mt-1 text-sm text-muted">Searches near you that found no stock. Stocking these brings you new patients.</p>
+          <div id="unmet-list" class="mt-2"></div>
+        </section>
+
+        <!-- Most searched medicines -->
+        <section class="bg-white border border-line rounded-2xl p-5">
+          <h2 class="text-lg font-bold">Most searched</h2>
+          <p class="mt-1 text-sm text-muted">The 5 medicines patients near you looked for most.</p>
+          <div id="top-list" class="mt-2"></div>
+        </section>
+
+        <!-- Patients waiting for a medicine -->
+        <section class="lg:col-span-2 bg-white border border-line rounded-2xl p-5">
+          <h2 class="text-lg font-bold">Patients waiting</h2>
+          <p class="mt-1 text-sm text-muted">When you put one of these back in stock on the Stock page, you can send them an SMS.</p>
+          <div id="waiting-list" class="mt-2"></div>
+        </section>
+
+      </div>
+
+      <p class="mt-6 text-sm text-muted">Demo: these are sample numbers. Later the backend will count real searches.</p>
+
+    </div>
+  </main>
+
+  <div id="portal-tab-bar"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/portal-layout.js"></script>
+  <script src="js/portal-insights.js"></script>
+</body>
+</html>

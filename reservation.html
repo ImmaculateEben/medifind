@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your reservation · MediFind</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-page text-ink">
+  <div id="header"></div>
+
+  <main class="max-w-6xl mx-auto px-4 pt-4 pb-28 md:pt-6 md:pb-12">
+    <a href="my-reservations.html" class="inline-flex items-center gap-1 h-11 text-sm font-semibold text-brand-light">
+      <i data-lucide="chevron-left" class="w-5 h-5"></i>
+      My reservations
+    </a>
+
+    <!-- js/reservation.js puts the code, status, pharmacy and order here -->
+    <div id="reservation"></div>
+  </main>
+
+  <div id="tab-bar"></div>
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/reservation.js"></script>
+</body>
+</html>
