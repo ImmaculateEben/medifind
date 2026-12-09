@@ -52,7 +52,7 @@ function showHeader(activePage) {
       <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         <a href="home.html" class="flex items-center gap-2">
           <img src="images/logo.png" alt="" class="w-8 h-8">
-          <span class="text-xl font-bold text-brand">MediFind</span>
+          <span class="text-xl font-black text-ink">MEDI<span class="text-brand">FIND</span></span>
         </a>
         <nav class="hidden md:flex items-center gap-8 text-sm">
           ${linksHtml}

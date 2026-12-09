@@ -55,7 +55,7 @@ function showAdminSidebar(activePage, links) {
       <a href="admin-verify.html" class="flex items-center gap-3">
         <span class="w-11 h-11 rounded-xl bg-white flex items-center justify-center"><img src="images/logo.png" alt="" class="w-8 h-8"></span>
         <span>
-          <span class="block text-lg font-bold leading-tight">MediFind</span>
+          <span class="block text-lg font-black leading-tight">MEDI<span class="text-teal-300">FIND</span></span>
           <span class="block text-xs text-white/70">Admin · Nigeria</span>
         </span>
       </a>
